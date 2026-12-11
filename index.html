@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMKMind — Smart Market Basket Analysis Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+            tealbrand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              600: '#0D9488',
+              700: '#0F766E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F0F7FF;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    @keyframes splashFadeUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes splashFill {
+      0% { width: 10%; }
+      100% { width: 100%; }
+    }
+    .animate-splash-card { animation: splashFadeUp 0.55s ease-out forwards; }
+    .animate-splash-bar { animation: splashFill 1.1s ease-in-out forwards; }
+    .card-portal {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-portal-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
+      border-color: #7DD3FC;
+    }
+    .nav-btn-active {
+      background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+    }
+    .nav-btn-inactive {
+      background: #F8FAFC;
+      color: #334155;
+    }
+    .nav-btn-inactive:hover {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-ocean-100 selection:text-ocean-700">
+
+  <!-- SPLASH SCREEN PEMBUKA (1.2 Detik, Muncul Sekali per Sesi) -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-white via-ocean-50 to-tealbrand-50 transition-opacity duration-300">
+    <div class="animate-splash-card text-center px-6">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-ocean-700 via-ocean-600 to-tealbrand-600 flex items-center justify-center text-white shadow-lg shadow-ocean-600/30">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">UMKMind</h1>
+      <p class="text-sm font-medium text-slate-600 mt-1 mb-5">Smart Market Basket Analysis untuk Bundling Produk UMKM</p>
+      <div class="w-56 h-1.5 bg-slate-200 rounded-full overflow-hidden mx-auto">
+        <div class="h-full bg-gradient-to-r from-ocean-600 to-tealbrand-600 rounded-full animate-splash-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYOUT UTAMA PORTAL -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- SIDEBAR NAVIGASI KIRI -->
+    <aside class="w-full lg:w-72 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex-shrink-0 flex flex-col justify-between p-5 lg:sticky lg:top-0 lg:h-screen z-30">
+      <div>
+        <!-- Brand Card -->
+        <div class="rounded-2xl bg-gradient-to-br from-ocean-50 to-tealbrand-50 border border-ocean-200 p-4 mb-5">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-600 to-tealbrand-600 flex items-center justify-center text-white shadow-md shadow-ocean-600/25">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 0 1 6 0v2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-lg font-extrabold text-slate-900 leading-none">UMKMind</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-ocean-600 mt-1">Apriori Web Portal</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">Kenali Pola Belanja, Tingkatkan Bundling &amp; Nilai Keranjang UMKM.</p>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2.5">Navigasi Utama</div>
+        <nav id="sidebar-nav" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
+          <button data-page="beranda" class="nav-item nav-btn-active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left transition-all">
+            <span>🏠</span><span>Beranda &amp; Ringkasan</span>
+          </button>
+          <button data-page="apriori" class="nav-item nav-btn-inactive flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition-all">
+            <span>🕸️</span><span>Eksplorasi Apriori</span>
+          </button>
+          <button data-page="simulator" class="nav-item nav-btn-inactive flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition-all">
+            <span>🛍️</span><span>Simulator &amp; CRUD Bundling</span>
+          </button>
+          <button data-page="musiman" class="nav-item nav-btn-inactive flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition-all">
+            <span>📅</span><span>Pola Musiman &amp; Strategi</span>
+          </button>
+          <button data-page="chatbot" class="nav-item nav-btn-inactive flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition-all">
+            <span>💬</span><span>Asisten Chatbot</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Tips Strategi & Status Data -->
+      <div class="hidden lg:block mt-6">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-tealbrand-600 p-3.5 text-xs text-slate-600 leading-relaxed">
+          <div class="font-bold text-tealbrand-700 mb-1 flex items-center gap-1.5">
+            <span>💡</span><span>Tips Strategi UMKM</span>
+          </div>
+          Satu paket bundling tepat guna mampu menaikkan nilai transaksi tanpa biaya mencari pelanggan baru.
+        </div>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+      <!-- TOP UTILITY BAR -->
+      <div class="card-portal px-4 py-3 mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-xl">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">🔍</span>
+          <input
+            id="top-quick-search"
+            list="product-datalist"
+            type="text"
+            placeholder="Cari cepat produk untuk simulasi bundling (contoh: JUMBO BAG RED RETROSPOT)..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-full text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100"
+          />
+          <datalist id="product-datalist"></datalist>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap justify-end">
+          <span id="data-source-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-ocean-50 text-ocean-700 border border-ocean-200">
+            🌐 Online Retail • 38 Negara
+          </span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Model Apriori Aktif
+          </span>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- HALAMAN 1: BERANDA & RINGKASAN                                      -->
+      <!-- =================================================================== -->
+      <section id="page-beranda" class="page-section space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-ocean-600">🏠 Beranda &amp; Ringkasan</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">Ringkasan Eksekutif Analitik Keranjang Belanja</h1>
+          <p class="text-sm text-slate-600 mt-1">Ikhtisar performa aturan asosiasi Apriori, paket bundling prioritas, dan visualisasi EDA utama.</p>
+        </div>
+
+        <!-- Hero Banner -->
+        <div class="rounded-3xl bg-gradient-to-r from-ocean-700 via-ocean-600 to-tealbrand-600 p-6 sm:p-8 text-white shadow-xl shadow-ocean-600/20">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-xs font-bold tracking-wider uppercase mb-4">
+            ✨ SMART MARKET BASKET ANALYSIS • APRIORI
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-2xl">
+            Kenali Pola Belanja Pelangganmu.
+          </h2>
+          <p class="text-sm sm:text-base text-white/90 max-w-2xl mt-3 leading-relaxed">
+            Temukan kombinasi produk yang paling sering dibeli bersamaan, kelola paket bundling secara dinamis (CRUD),
+            dan tingkatkan rata-rata nilai keranjang UMKM berbasis bukti transaksi nyata.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 mt-6">
+            <button onclick="navigateTo('simulator')" class="px-5 py-2.5 rounded-xl bg-white text-ocean-700 font-extrabold text-sm shadow-md hover:bg-ocean-50 transition">
+              Simulasi &amp; Kelola Bundling →
+            </button>
+            <button onclick="navigateTo('apriori')" class="px-5 py-2.5 rounded-xl bg-white/15 border border-white/40 text-white font-bold text-sm hover:bg-white/25 transition">
+              Lihat Analisis Apriori
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="card-portal card-portal-hover p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-500">Total Rules Apriori</span>
+              <span class="w-9 h-9 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center font-bold">🕸️</span>
+            </div>
+            <div id="kpi-total-rules" class="text-3xl font-extrabold text-slate-900">0</div>
+            <div class="flex items-center justify-between mt-2 text-xs">
+              <span class="text-slate-500">Aturan tervalidasi</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">100% Apriori</span>
+            </div>
+          </div>
+
+          <div class="card-portal card-portal-hover p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-500">Nilai Lift Tertinggi</span>
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold">⚡</span>
+            </div>
+            <div id="kpi-max-lift" class="text-3xl font-extrabold text-slate-900">0.0x</div>
+            <div class="flex items-center justify-between mt-2 text-xs">
+              <span id="kpi-avg-lift-sub" class="text-slate-500">Avg dataset —</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Asosiasi Kuat</span>
+            </div>
+          </div>
+
+          <div class="card-portal card-portal-hover p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-500">Rata-rata Confidence</span>
+              <span class="w-9 h-9 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center font-bold">🎯</span>
+            </div>
+            <div id="kpi-avg-conf" class="text-3xl font-extrabold text-slate-900">0.0%</div>
+            <div class="flex items-center justify-between mt-2 text-xs">
+              <span class="text-slate-500">Peluang beli bersamaan</span>
+              <span class="px-2 py-0.5 rounded-full bg-ocean-100 text-ocean-700 font-bold">Terukur</span>
+            </div>
+          </div>
+
+          <div class="card-portal card-portal-hover p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-500">Paket Bundling Aktif</span>
+              <span class="w-9 h-9 rounded-xl bg-tealbrand-100 text-tealbrand-600 flex items-center justify-center font-bold">🎁</span>
+            </div>
+            <div id="kpi-total-bundles" class="text-3xl font-extrabold text-slate-900">0</div>
+            <div class="flex items-center justify-between mt-2 text-xs">
+              <span class="text-slate-500">Dapat diedit (CRUD)</span>
+              <span class="px-2 py-0.5 rounded-full bg-tealbrand-100 text-tealbrand-700 font-bold">Siap Promo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Grid 2 Kolom -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Kiri: Sorotan Bundling #1 -->
+          <div class="lg:col-span-5 card-portal p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="font-extrabold text-slate-900 flex items-center gap-2">
+                  <span>🏆</span><span>Sorotan Bundling Terbaik #1</span>
+                </div>
+                <span id="spotlight-score" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">Skor —</span>
+              </div>
+
+              <div class="flex items-center gap-4 mb-4">
+                <div id="spotlight-gauge" class="w-28 h-28 rounded-full flex items-center justify-center flex-shrink-0" style="background: conic-gradient(#0284C7 0deg, #0D9488 270deg, #E2E8F0 270deg 360deg);">
+                  <div class="w-20 h-20 rounded-full bg-white flex flex-col items-center justify-center shadow-sm">
+                    <span id="spotlight-conf-pct" class="text-lg font-extrabold text-ocean-600">0%</span>
+                    <span class="text-[10px] font-bold uppercase text-slate-400">Confidence</span>
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <div id="spotlight-pair" class="text-sm font-extrabold text-slate-900 leading-snug mb-2">Memuat produk...</div>
+                  <div id="spotlight-pills" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </div>
+
+              <div id="spotlight-insight" class="rounded-xl bg-ocean-50 border border-ocean-200 p-3.5 text-xs text-slate-800 leading-relaxed">
+                Memuat insight bisnis UMKM...
+              </div>
+            </div>
+
+            <div id="spotlight-runners" class="mt-4 space-y-2"></div>
+          </div>
+
+          <!-- Kanan: Peta Asosiasi Interaktif -->
+          <div class="lg:col-span-7 card-portal p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="font-extrabold text-slate-900 flex items-center gap-2">
+                <span>🕸️</span><span>Peta Asosiasi Produk (Support vs Confidence)</span>
+              </div>
+              <button onclick="navigateTo('apriori')" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-ocean-50 hover:text-ocean-700 hover:border-ocean-200 transition">
+                Lihat Detail →
+              </button>
+            </div>
+            <div id="chart-home-scatter" class="w-full h-80"></div>
+          </div>
+        </div>
+
+        <!-- Galeri Visualisasi PNG -->
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2 mb-1">
+            <span class="w-7 h-7 rounded-lg bg-ocean-100 text-ocean-600 inline-flex items-center justify-center text-sm">🖼️</span>
+            <span>Galeri Visualisasi Analitik (EDA, Apriori &amp; Bundling)</span>
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">Kumpulan grafik hasil pemodelan EDA, Association Rules, Pola Musiman/Wilayah, dan Bundling.</p>
+          <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- HALAMAN 2: EKSPLORASI APRIORI                                       -->
+      <!-- =================================================================== -->
+      <section id="page-apriori" class="page-section hidden space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-ocean-600">🕸️ Eksplorasi Apriori</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">Eksplorasi Interaktif Association Rules</h1>
+          <p class="text-sm text-slate-600 mt-1">Saring aturan asosiasi berdasarkan Support, Confidence, dan Lift serta unduh hasilnya dalam CSV.</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card-portal p-5">
+          <div class="text-xs font-extrabold text-ocean-700 uppercase tracking-wider mb-3">🎛️ Filter Global Apriori &amp; Ekspor Data</div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Min. Support</span><span id="lbl-sup" class="text-ocean-600">0.010</span>
+              </div>
+              <input id="slider-sup" type="range" min="0.010" max="0.045" step="0.001" value="0.010" class="w-full accent-ocean-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Min. Confidence</span><span id="lbl-conf" class="text-ocean-600">40%</span>
+              </div>
+              <input id="slider-conf" type="range" min="0.30" max="0.95" step="0.05" value="0.40" class="w-full accent-ocean-600">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Min. Lift</span><span id="lbl-lift" class="text-ocean-600">3.0x</span>
+              </div>
+              <input id="slider-lift" type="range" min="2.0" max="50.0" step="0.5" value="3.0" class="w-full accent-ocean-600">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div id="lbl-active-rules" class="text-xs text-slate-600 font-semibold">Aturan Aktif: 0</div>
+              <button onclick="downloadFilteredRulesCSV()" class="w-full py-2 px-4 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold shadow-sm transition">
+                ⬇️ Unduh Rules (CSV)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Grafik Apriori -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 card-portal p-5">
+            <div class="font-extrabold text-sm text-slate-900 mb-2">Peta Support vs Confidence (Ukuran = Lift)</div>
+            <div id="chart-apriori-scatter" class="w-full h-96"></div>
+          </div>
+          <div class="lg:col-span-5 card-portal p-5">
+            <div class="font-extrabold text-sm text-slate-900 mb-2">Top 10 Association Rules berdasarkan Lift</div>
+            <div id="chart-apriori-bar" class="w-full h-96"></div>
+          </div>
+        </div>
+
+        <!-- Tabel Interaktif -->
+        <div class="card-portal p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h3 class="font-extrabold text-base text-slate-900">Tabel Interaktif Association Rules</h3>
+            <input id="search-rules-input" type="text" placeholder="Cari produk (contoh: HERB MARKER, JUMBO BAG)..." class="w-full sm:w-80 px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-ocean-600">
+          </div>
+          <div class="overflow-x-auto max-h-96 border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 text-slate-700 font-bold sticky top-0 border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-3.5">Produk Pemicu (Antecedent)</th>
+                  <th class="py-3 px-3.5">Produk Rekomendasi (Consequent)</th>
+                  <th class="py-3 px-3 text-right">Trx</th>
+                  <th class="py-3 px-3 text-right">Support</th>
+                  <th class="py-3 px-3">Confidence</th>
+                  <th class="py-3 px-3.5 text-right">Lift</th>
+                </tr>
+              </thead>
+              <tbody id="rules-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- HALAMAN 3: SIMULATOR & CRUD PAKET BUNDLING                          -->
+      <!-- =================================================================== -->
+      <section id="page-simulator" class="page-section hidden space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-ocean-600">🛍️ Simulator &amp; CRUD Bundling</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">Simulator Kasir &amp; Manajemen Paket Bundling (CRUD)</h1>
+          <p class="text-sm text-slate-600 mt-1">Simulasikan rekomendasi bundling untuk pelanggan serta tambah, edit, atau hapus katalog paket bundling UMKM.</p>
+        </div>
+
+        <!-- Simulator Kasir -->
+        <div class="card-portal p-5">
+          <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
+            🛒 Pilih Produk yang Dibeli Pelanggan:
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <select id="simulator-product-select" class="flex-1 px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:outline-none focus:bg-white focus:border-ocean-600"></select>
+            <button onclick="runSimulator()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-ocean-600 to-tealbrand-600 text-white text-sm font-bold shadow-sm hover:opacity-95 transition">
+              Cek Rekomendasi Bundling
+            </button>
+          </div>
+        </div>
+
+        <div id="simulator-results" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Panel CRUD Katalog Bundling -->
+        <div class="card-portal p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">🛠️ Manajemen Data Paket Bundling (CRUD)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Perubahan otomatis tersimpan di browser dan dapat diekspor ke file <code class="text-ocean-700 font-semibold">umkmind_data.json</code>.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openCrudModal()" class="px-3.5 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold transition">
+                + Tambah Paket Bundling
+              </button>
+              <button onclick="exportUpdatedJSON()" class="px-3.5 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold transition">
+                💾 Ekspor JSON Terbaru
+              </button>
+              <button onclick="resetCrudData()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold transition">
+                ↺ Reset Awal
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-3.5">Produk Utama (A)</th>
+                  <th class="py-3 px-3.5">Produk Pasangan (B)</th>
+                  <th class="py-3 px-3 text-right">Confidence</th>
+                  <th class="py-3 px-3 text-right">Lift</th>
+                  <th class="py-3 px-3 text-right">Harga Normal</th>
+                  <th class="py-3 px-3.5 text-center">Aksi CRUD</th>
+                </tr>
+              </thead>
+              <tbody id="crud-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- HALAMAN 4: POLA MUSIMAN & STRATEGI                                  -->
+      <!-- =================================================================== -->
+      <section id="page-musiman" class="page-section hidden space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-ocean-600">📅 Pola Musiman &amp; Strategi</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">Pola Musiman, Waktu Operasional &amp; Strategi UMKM</h1>
+          <p class="text-sm text-slate-600 mt-1">Analisis tren bulanan, distribusi wilayah negara, pola hari &amp; jam, serta kartu rekomendasi aksi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 card-portal p-5">
+            <div class="font-extrabold text-sm text-slate-900 mb-2">Tren Aktivitas Transaksi Produk Unggulan per Bulan</div>
+            <div id="chart-musiman-bulan" class="w-full h-80"></div>
+            <div class="mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+              <strong>Catatan Data Desember 2011:</strong> Penurunan pada bulan Desember terjadi karena dataset hanya mencatat transaksi hingga <strong>9 Desember 2011</strong> (bukan penurunan penjualan).
+            </div>
+          </div>
+          <div class="lg:col-span-5 card-portal p-5">
+            <div class="font-extrabold text-sm text-slate-900 mb-2">Indeks Afinitas Musiman Top Produk</div>
+            <div id="chart-musiman-heatmap" class="w-full h-96"></div>
+          </div>
+        </div>
+
+        <!-- Wilayah Negara -->
+        <div class="card-portal p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-extrabold text-base text-slate-900">🌐 Distribusi Wilayah &amp; Produk Khas per Negara</h3>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+              <input id="chk-hide-uk" type="checkbox" class="w-4 h-4 rounded accent-ocean-600">
+              <span>Sembunyikan United Kingdom (~90,3%)</span>
+            </label>
+          </div>
+          <div id="chart-wilayah-negara" class="w-full h-80"></div>
+        </div>
+
+        <!-- Hari & Waktu -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-portal p-5">
+            <div class="font-extrabold text-sm text-slate-900 mb-2">Pola Transaksi Berdasarkan Hari</div>
+            <div id="chart-pola-hari" class="w-full h-72"></div>
+          </div>
+          <div class="card-portal p-5">
+            <div class="font-extrabold text-sm text-slate-900 mb-2">Pola Transaksi Berdasarkan Waktu Belanja</div>
+            <div id="chart-pola-waktu" class="w-full h-72"></div>
+          </div>
+        </div>
+
+        <!-- Kartu Rekomendasi Strategi -->
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-3">🎯 Kartu Rekomendasi Strategi Aksi UMKM</h3>
+          <div id="strategy-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- HALAMAN 5: ASISTEN CHATBOT                                          -->
+      <!-- =================================================================== -->
+      <section id="page-chatbot" class="page-section hidden space-y-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-ocean-600">💬 Asisten Chatbot</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">Asisten Analitik UMKMind (100% Lokal)</h1>
+          <p class="text-sm text-slate-600 mt-1">Tanyakan rekomendasi bundling, aturan Lift tertinggi, produk terlaris, atau pola musiman langsung dari data model.</p>
+        </div>
+
+        <div class="card-portal p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-extrabold text-ocean-700 uppercase tracking-wider">⚡ Pertanyaan Cepat (Quick Prompts)</span>
+            <button onclick="resetChat()" class="px-3 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Reset Chat</button>
+          </div>
+          <div id="quick-prompts-bar" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="chat-history" class="card-portal p-5 space-y-3 max-h-[430px] overflow-y-auto"></div>
+
+        <form onsubmit="handleChatSubmit(event)" class="flex gap-2.5">
+          <input id="chat-input" type="text" placeholder="Ketik pertanyaan seputar bundling produk, Lift, atau tren UMKM..." class="flex-1 px-4 py-3 text-sm bg-white border border-slate-300 rounded-2xl text-slate-900 focus:outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" required>
+          <button type="submit" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-ocean-600 to-tealbrand-600 text-white text-sm font-bold shadow-md hover:opacity-95 transition">
+            Kirim →
+          </button>
+        </form>
+      </section>
+
+      <!-- FOOTER RESMI -->
+      <footer class="card-portal mt-10 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ocean-600 to-tealbrand-600 flex items-center justify-center text-white text-sm font-bold">🛍️</div>
+          <div>
+            <div class="text-sm font-extrabold text-slate-900">UMKMind Web Analytics Portal</div>
+            <div class="text-xs font-semibold text-ocean-600">Smart Market Basket Analysis • Algoritma Apriori</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 text-center sm:text-right">
+          Dataset: UCI Online Retail (Des 2010 – 9 Des 2011 • 38 Negara).<br/>
+          Fokus eksklusif EDA, Association Rules, Rekomendasi Bundling &amp; Afinitas Waktu/Wilayah.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT CRUD BUNDLING -->
+  <div id="crud-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="crud-modal-title" class="text-lg font-extrabold text-slate-900">Tambah Paket Bundling</h3>
+        <button onclick="closeCrudModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <form onsubmit="saveCrudItem(event)" class="space-y-3.5 text-xs">
+        <input type="hidden" id="crud-edit-index" value="-1">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Produk Utama (Antecedent)</label>
+          <input id="crud-ante" type="text" required placeholder="Contoh: JUMBO BAG RED RETROSPOT" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-slate-900 uppercase">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Produk Pasangan (Consequent)</label>
+          <input id="crud-cons" type="text" required placeholder="Contoh: JUMBO BAG PINK POLKADOT" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-slate-900 uppercase">
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Confidence (%)</label>
+            <input id="crud-conf" type="number" step="0.1" min="1" max="100" required value="75.0" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-slate-900">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Lift (x)</label>
+            <input id="crud-lift" type="number" step="0.1" min="1" required value="12.5" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-slate-900">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Harga Normal (£)</label>
+            <input id="crud-price" type="number" step="0.01" min="0" required value="4.16" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-slate-900">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeCrudModal()" class="px-4 py-2 rounded-xl border border-slate-200 font-bold text-slate-600">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold">Simpan Paket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA FALLBACK BAWAAN (Otomatis diganti ./data/umkmind_data.json jika ada)
+    // =========================================================================
+    const FALLBACK_DATA = {
+      Produk_Terlaris: [
+        { Produk: "REGENCY CAKESTAND 3 TIER", Qty: 12412, Transaksi: 1989, Pendapatan: 142592.95 },
+        { Produk: "WHITE HANGING HEART T-LIGHT HOLDER", Qty: 36725, Transaksi: 2260, Pendapatan: 100447.90 },
+        { Produk: "JUMBO BAG RED RETROSPOT", Qty: 46181, Transaksi: 2092, Pendapatan: 85220.78 },
+        { Produk: "PARTY BUNTING", Qty: 15295, Transaksi: 1686, Pendapatan: 68844.33 },
+        { Produk: "ASSORTED COLOUR BIRD ORNAMENT", Qty: 35362, Transaksi: 1455, Pendapatan: 56580.34 }
+      ],
+      Association_Rules: [
+        { antecedent: "HERB MARKER THYME", consequent: "HERB MARKER ROSEMARY", n_transaksi: 215, support: 0.0108, confidence: 0.9227, lift: 77.21 },
+        { antecedent: "HERB MARKER ROSEMARY", consequent: "HERB MARKER THYME", n_transaksi: 215, support: 0.0108, confidence: 0.9034, lift: 77.21 },
+        { antecedent: "REGENCY TEA PLATE PINK", consequent: "REGENCY TEA PLATE GREEN", n_transaksi: 210, support: 0.0105, confidence: 0.8750, lift: 56.42 },
+        { antecedent: "REGENCY TEA PLATE ROSES", consequent: "REGENCY TEA PLATE GREEN", n_transaksi: 245, support: 0.0123, confidence: 0.7853, lift: 50.64 },
+        { antecedent: "WOODEN HEART CHRISTMAS SCANDINAVIAN", consequent: "WOODEN STAR CHRISTMAS SCANDINAVIAN", n_transaksi: 268, support: 0.0134, confidence: 0.7424, lift: 31.85 },
+        { antecedent: "SET/6 RED SPOTTY PAPER PLATES", consequent: "SET/6 RED SPOTTY PAPER CUPS", n_transaksi: 230, support: 0.0115, confidence: 0.7210, lift: 42.10 },
+        { antecedent: "PINK REGENCY TEACUP AND SAUCER", consequent: "GREEN REGENCY TEACUP AND SAUCER", n_transaksi: 485, support: 0.0243, confidence: 0.8193, lift: 21.84 },
+        { antecedent: "GREEN REGENCY TEACUP AND SAUCER", consequent: "ROSES REGENCY TEACUP AND SAUCER", n_transaksi: 568, support: 0.0285, confidence: 0.7594, lift: 17.65 },
+        { antecedent: "JUMBO BAG PINK POLKADOT", consequent: "JUMBO BAG RED RETROSPOT", n_transaksi: 620, support: 0.0311, confidence: 0.6768, lift: 7.82 },
+        { antecedent: "JUMBO BAG RED RETROSPOT", consequent: "JUMBO STORAGE BAG SUKI", n_transaksi: 545, support: 0.0273, confidence: 0.3155, lift: 6.45 },
+        { antecedent: "LUNCH BAG RED RETROSPOT", consequent: "LUNCH BAG PINK POLKADOT", n_transaksi: 472, support: 0.0237, confidence: 0.3910, lift: 8.92 },
+        { antecedent: "ALARM CLOCK BAKELIKE GREEN", consequent: "ALARM CLOCK BAKELIKE RED", n_transaksi: 495, support: 0.0248, confidence: 0.6548, lift: 14.12 }
+      ],
+      Rekomendasi_Bundling: [
+        { id: "BND-001", antecedent: "HERB MARKER THYME", consequent: "HERB MARKER ROSEMARY", n_transaksi: 215, support: 0.0108, confidence: 0.9227, lift: 77.21, harga_bundle_normal: 1.30, skor_bundling: 0.942 },
+        { id: "BND-002", antecedent: "PINK REGENCY TEACUP AND SAUCER", consequent: "GREEN REGENCY TEACUP AND SAUCER", n_transaksi: 485, support: 0.0243, confidence: 0.8193, lift: 21.84, harga_bundle_normal: 5.90, skor_bundling: 0.885 },
+        { id: "BND-003", antecedent: "GREEN REGENCY TEACUP AND SAUCER", consequent: "ROSES REGENCY TEACUP AND SAUCER", n_transaksi: 568, support: 0.0285, confidence: 0.7594, lift: 17.65, harga_bundle_normal: 5.90, skor_bundling: 0.861 },
+        { id: "BND-004", antecedent: "JUMBO BAG PINK POLKADOT", consequent: "JUMBO BAG RED RETROSPOT", n_transaksi: 620, support: 0.0311, confidence: 0.6768, lift: 7.82, harga_bundle_normal: 4.16, skor_bundling: 0.814 },
+        { id: "BND-005", antecedent: "ALARM CLOCK BAKELIKE GREEN", consequent: "ALARM CLOCK BAKELIKE RED", n_transaksi: 495, support: 0.0248, confidence: 0.6548, lift: 14.12, harga_bundle_normal: 7.50, skor_bundling: 0.798 }
+      ],
+      Afinitas_Waktu_Tempat_Orang: [
+        { Dimensi: "Bulan", Grup: "Jan", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 1120, Afinitas: 0.95 },
+        { Dimensi: "Bulan", Grup: "Feb", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 1080, Afinitas: 0.92 },
+        { Dimensi: "Bulan", Grup: "Mar", Produk: "REGENCY CAKESTAND 3 TIER", Transaksi: 1340, Afinitas: 1.05 },
+        { Dimensi: "Bulan", Grup: "Apr", Produk: "PARTY BUNTING", Transaksi: 1290, Afinitas: 1.12 },
+        { Dimensi: "Bulan", Grup: "Mei", Produk: "PARTY BUNTING", Transaksi: 1480, Afinitas: 1.24 },
+        { Dimensi: "Bulan", Grup: "Jun", Produk: "LUNCH BAG RED RETROSPOT", Transaksi: 1410, Afinitas: 1.15 },
+        { Dimensi: "Bulan", Grup: "Jul", Produk: "LUNCH BAG RED RETROSPOT", Transaksi: 1450, Afinitas: 1.18 },
+        { Dimensi: "Bulan", Grup: "Agu", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 1520, Afinitas: 1.20 },
+        { Dimensi: "Bulan", Grup: "Sep", Produk: "HOT WATER BOTTLE", Transaksi: 1890, Afinitas: 1.42 },
+        { Dimensi: "Bulan", Grup: "Okt", Produk: "PAPER CHAIN KIT 50'S CHRISTMAS", Transaksi: 2140, Afinitas: 1.65 },
+        { Dimensi: "Bulan", Grup: "Nov", Produk: "PAPER CHAIN KIT 50'S CHRISTMAS", Transaksi: 2680, Afinitas: 1.95 },
+        { Dimensi: "Bulan", Grup: "Des", Produk: "PAPER CHAIN KIT 50'S CHRISTMAS", Transaksi: 890, Afinitas: 1.50 },
+        { Dimensi: "Negara", Grup: "United Kingdom", Produk: "WHITE HANGING HEART T-LIGHT HOLDER", Transaksi: 16500, Afinitas: 1.02 },
+        { Dimensi: "Negara", Grup: "Germany", Produk: "ROUND SNACK BOXES SET OF4 WOODLAND", Transaksi: 460, Afinitas: 3.45 },
+        { Dimensi: "Negara", Grup: "France", Produk: "RABBIT NIGHT LIGHT", Transaksi: 390, Afinitas: 3.12 },
+        { Dimensi: "Negara", Grup: "EIRE", Produk: "REGENCY CAKESTAND 3 TIER", Transaksi: 365, Afinitas: 2.85 },
+        { Dimensi: "Negara", Grup: "Netherlands", Produk: "SPACEBOY LUNCH BOX", Transaksi: 240, Afinitas: 4.10 },
+        { Dimensi: "Hari", Grup: "Senin", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 2850, Afinitas: 1.01 },
+        { Dimensi: "Hari", Grup: "Selasa", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 3240, Afinitas: 1.08 },
+        { Dimensi: "Hari", Grup: "Rabu", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 3390, Afinitas: 1.10 },
+        { Dimensi: "Hari", Grup: "Kamis", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 3820, Afinitas: 1.15 },
+        { Dimensi: "Hari", Grup: "Jumat", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 2790, Afinitas: 0.98 },
+        { Dimensi: "Hari", Grup: "Minggu", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 2150, Afinitas: 0.92 },
+        { Dimensi: "Waktu", Grup: "Pagi (<12)", Produk: "JUMBO BAG RED RETROSPOT", Transaksi: 5420, Afinitas: 1.04 },
+        { Dimensi: "Waktu", Grup: "Siang (12-14)", Produk: "LUNCH BAG RED RETROSPOT", Transaksi: 7850, Afinitas: 1.18 },
+        { Dimensi: "Waktu", Grup: "Sore (15-17)", Produk: "REGENCY CAKESTAND 3 TIER", Transaksi: 4120, Afinitas: 0.96 },
+        { Dimensi: "Waktu", Grup: "Malam (>=18)", Produk: "WHITE HANGING HEART T-LIGHT HOLDER", Transaksi: 840, Afinitas: 0.85 }
+      ],
+      Rekomendasi: [
+        { No: 1, Kategori: "Bundling Produk Utama", rekomendasi: "Gabungkan seri produk sekeluarga (seperti Regency Teacup & Saucer atau Herb Marker) menjadi paket hemat dengan diskon 5–10% untuk meningkatkan nilai keranjang." },
+        { No: 2, Kategori: "Cross-Selling Kasir", rekomendasi: "Tawarkan JUMBO BAG RED RETROSPOT atau tas belanja motif saat pelanggan membeli aksesori rumah tangga di meja kasir." },
+        { No: 3, Kategori: "Waktu Operasional & Flash Sale", rekomendasi: "Fokuskan promo flash sale dan unggahan media sosial pada hari Selasa–Kamis pukul 10:00–14:00 saat traffic belanja mencapai puncaknya." },
+        { No: 4, Kategori: "Persiapan Stok Musiman", rekomendasi: "Tingkatkan stok produk dekorasi dan hadiah sejak bulan September hingga November untuk menyambut lonjakan permintaan kuartal akhir." }
+      ],
+      Gallery: []
+    };
+
+    const STORAGE_KEY_BUNDLES = "umkmind_crud_bundles_v1";
+    let appData = structuredClone(FALLBACK_DATA);
+    let filteredRulesCache = [];
+    let chatMessages = [];
+
+    // =========================================================================
+    // 2. INISIALISASI SPLASH & PEMUATAN DATA JSON
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", async () => {
+      const splash = document.getElementById("splash-screen");
+      if (sessionStorage.getItem("umkmind_splash_done")) {
+        splash.style.display = "none";
+      } else {
+        setTimeout(() => {
+          splash.style.opacity = "0";
+          setTimeout(() => {
+            splash.style.display = "none";
+            sessionStorage.setItem("umkmind_splash_done", "1");
+          }, 300);
+        }, 1150);
+      }
+
+      try {
+        const res = await fetch("./data/umkmind_data.json");
+        if (res.ok) {
+          const loaded = await res.json();
+          if (loaded && loaded.Association_Rules && loaded.Association_Rules.length > 0) {
+            appData = loaded;
+            if (loaded.meta && loaded.meta.dataset) {
+              document.getElementById("data-source-badge").textContent = "🌐 " + loaded.meta.dataset;
+            }
+          }
+        }
+      } catch (err) {
+        console.info("Menggunakan data bawaan lokal (JSON eksternal belum dimuat).");
+      }
+
+      // Muat data CRUD dari localStorage jika pengguna pernah mengedit
+      const savedCrud = localStorage.getItem(STORAGE_KEY_BUNDLES);
+      if (savedCrud) {
+        try {
+          const parsed = JSON.parse(savedCrud);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appData.Rekomendasi_Bundling = parsed;
+          }
+        } catch (_) {}
+      }
+
+      initNavigation();
+      populateProductSelectors();
+      renderBeranda();
+      renderApriori();
+      renderCrudTable();
+      runSimulator();
+      renderMusiman();
+      initChatbot();
+    });
+
+    // =========================================================================
+    // 3. NAVIGASI HALAMAN & QUICK SEARCH BAR ATAS
+    // =========================================================================
+    function initNavigation() {
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.addEventListener("click", () => navigateTo(btn.dataset.page));
+      });
+
+      const topSearch = document.getElementById("top-quick-search");
+      topSearch.addEventListener("change", () => {
+        const val = topSearch.value.trim();
+        if (!val) return;
+        const sel = document.getElementById("simulator-product-select");
+        if ([...sel.options].some(o => o.value === val)) {
+          sel.value = val;
+        } else {
+          const opt = new Option(val, val, true, true);
+          sel.add(opt);
+        }
+        navigateTo("simulator");
+        runSimulator();
+        topSearch.value = "";
+      });
+    }
+
+    function navigateTo(pageSlug) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById("page-" + pageSlug);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        if (btn.dataset.page === pageSlug) {
+          btn.classList.remove("nav-btn-inactive");
+          btn.classList.add("nav-btn-active", "font-bold");
+        } else {
+          btn.classList.remove("nav-btn-active", "font-bold");
+          btn.classList.add("nav-btn-inactive");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 80);
+    }
+
+    function populateProductSelectors() {
+      const counts = {};
+      appData.Association_Rules.forEach(r => {
+        [r.antecedent, r.consequent].forEach(str => {
+          String(str).split(" + ").forEach(item => {
+            const clean = item.trim();
+            if (clean) counts[clean] = (counts[clean] || 0) + 1;
+          });
+        });
+      });
+      const products = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+
+      const datalist = document.getElementById("product-datalist");
+      const simSelect = document.getElementById("simulator-product-select");
+      datalist.innerHTML = "";
+      simSelect.innerHTML = "";
+
+      products.forEach(p => {
+        const opt1 = document.createElement("option");
+        opt1.value = p;
+        datalist.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = p;
+        opt2.textContent = p;
+        simSelect.appendChild(opt2);
+      });
+
+      if (products.includes("JUMBO BAG RED RETROSPOT")) {
+        simSelect.value = "JUMBO BAG RED RETROSPOT";
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDER BERANDA & BENTO GRID
+    // =========================================================================
+    function renderBeranda() {
+      const rules = appData.Association_Rules || [];
+      const bundles = appData.Rekomendasi_Bundling || [];
+
+      const maxLift = rules.length ? Math.max(...rules.map(r => Number(r.lift))) : 0;
+      const avgLift = rules.length ? rules.reduce((s, r) => s + Number(r.lift), 0) / rules.length : 0;
+      const avgConf = rules.length ? (rules.reduce((s, r) => s + Number(r.confidence), 0) / rules.length) * 100 : 0;
+
+      document.getElementById("kpi-total-rules").textContent = rules.length.toLocaleString("id-ID");
+      document.getElementById("kpi-max-lift").textContent = maxLift.toFixed(2) + "x";
+      document.getElementById("kpi-avg-lift-sub").textContent = "Avg dataset " + avgLift.toFixed(1) + "x";
+      document.getElementById("kpi-avg-conf").textContent = avgConf.toFixed(1) + "%";
+      document.getElementById("kpi-total-bundles").textContent = bundles.length.toLocaleString("id-ID");
+
+      if (bundles.length > 0) {
+        const top1 = bundles[0];
+        const confPct = Number(top1.confidence) * 100;
+        const deg = Math.min(360, Math.max(0, confPct * 3.6));
+        const normalPrice = Number(top1.harga_bundle_normal || 0);
+        const promoPrice = normalPrice * 0.9;
+
+        document.getElementById("spotlight-score").textContent = "Skor " + Number(top1.skor_bundling || 0.9).toFixed(3);
+        document.getElementById("spotlight-gauge").style.background = `conic-gradient(#0284C7 0deg, #0D9488 ${deg}deg, #E2E8F0 ${deg}deg 360deg)`;
+        document.getElementById("spotlight-conf-pct").textContent = confPct.toFixed(1) + "%";
+        document.getElementById("spotlight-pair").innerHTML = `${escapeHtml(top1.antecedent)}<br><span class="text-tealbrand-600">+ ${escapeHtml(top1.consequent)}</span>`;
+        document.getElementById("spotlight-pills").innerHTML = `
+          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">⚡ Lift ${Number(top1.lift).toFixed(1)}x</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Sup ${(Number(top1.support || 0.01) * 100).toFixed(2)}%</span>
+        `;
+        document.getElementById("spotlight-insight").innerHTML = `
+          <strong>💡 Insight Bisnis UMKM:</strong> <strong>${confPct.toFixed(0)}%</strong> pembeli <em>${escapeHtml(top1.antecedent)}</em>
+          juga membeli <em>${escapeHtml(top1.consequent)}</em>.
+          ${normalPrice > 0 ? `Saran paket diskon 10%: dari <strong>£${normalPrice.toFixed(2)}</strong> menjadi <strong>£${promoPrice.toFixed(2)}</strong>.` : ""}
+        `;
+
+        const runnersHtml = bundles.slice(1, 3).map((b, i) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <span class="truncate"><strong>#${i + 2}</strong> ${escapeHtml(b.antecedent)} + ${escapeHtml(b.consequent)}</span>
+            <span class="font-extrabold text-ocean-600 whitespace-nowrap">Lift ${Number(b.lift).toFixed(1)}x • ${(Number(b.confidence) * 100).toFixed(0)}%</span>
+          </div>
+        `).join("");
+        document.getElementById("spotlight-runners").innerHTML = runnersHtml;
+      }
+
+      // Plotly Scatter Home
+      Plotly.newPlot("chart-home-scatter", [{
+        x: rules.map(r => r.support),
+        y: rules.map(r => r.confidence),
+        text: rules.map(r => `${r.antecedent} → ${r.consequent}<br>Lift: ${Number(r.lift).toFixed(2)}x`),
+        mode: "markers",
+        marker: {
+          size: rules.map(r => Math.min(28, Math.max(8, Number(r.lift) * 0.45))),
+          color: rules.map(r => r.lift),
+          colorscale: [[0, "#38BDF8"], [0.5, "#0284C7"], [1, "#0D9488"]],
+          opacity: 0.85,
+          line: { color: "#FFFFFF", width: 1 }
+        },
+        hovertemplate: "%{text}<br>Support: %{x:.4f}<br>Confidence: %{y:.1%}<extra></extra>"
+      }], {
+        margin: { l: 48, r: 16, t: 16, b: 40 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Plus Jakarta Sans, sans-serif", color: "#0F172A", size: 11 },
+        xaxis: { title: "Support", gridcolor: "#E2E8F0" },
+        yaxis: { title: "Confidence", tickformat: ".0%", gridcolor: "#E2E8F0" }
+      }, { responsive: true, displayModeBar: false });
+
+      // Gallery PNG
+      const galleryGrid = document.getElementById("gallery-grid");
+      const items = appData.Gallery || [];
+      if (items.length === 0) {
+        galleryGrid.innerHTML = `
+          <div class="col-span-full card-portal p-6 text-center text-xs text-slate-500">
+            Jalankan <code class="font-bold text-ocean-700">python convert_excel_to_json.py</code> sebelum deploy untuk menyertakan 8 grafik PNG hasil pemodelan ke galeri ini.
+          </div>
+        `;
+      } else {
+        galleryGrid.innerHTML = items.map(img => `
+          <div class="card-portal p-4 flex flex-col justify-between">
+            <div>
+              <div class="font-extrabold text-sm text-slate-900 mb-2.5">${escapeHtml(img.title)}</div>
+              <img src="${escapeHtml(img.file)}" alt="${escapeHtml(img.title)}" class="w-full rounded-xl border border-slate-100 object-contain">
+            </div>
+            <div class="mt-3 rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600 leading-relaxed">
+              💡 ${escapeHtml(img.caption)}
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // =========================================================================
+    // 5. EKSPLORASI APRIORI
+    // =========================================================================
+    ["slider-sup", "slider-conf", "slider-lift", "search-rules-input"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderApriori);
+    });
+
+    function renderApriori() {
+      const minSup = parseFloat(document.getElementById("slider-sup").value);
+      const minConf = parseFloat(document.getElementById("slider-conf").value);
+      const minLift = parseFloat(document.getElementById("slider-lift").value);
+      const kw = document.getElementById("search-rules-input").value.trim().toLowerCase();
+
+      document.getElementById("lbl-sup").textContent = minSup.toFixed(3);
+      document.getElementById("lbl-conf").textContent = Math.round(minConf * 100) + "%";
+      document.getElementById("lbl-lift").textContent = minLift.toFixed(1) + "x";
+
+      const rules = appData.Association_Rules || [];
+      filteredRulesCache = rules.filter(r =>
+        Number(r.support) >= minSup &&
+        Number(r.confidence) >= minConf &&
+        Number(r.lift) >= minLift &&
+        (!kw || r.antecedent.toLowerCase().includes(kw) || r.consequent.toLowerCase().includes(kw))
+      ).sort((a, b) => Number(b.lift) - Number(a.lift));
+
+      document.getElementById("lbl-active-rules").textContent = `Aturan Aktif: ${filteredRulesCache.length} / ${rules.length}`;
+
+      // Scatter
+      Plotly.newPlot("chart-apriori-scatter", [{
+        x: filteredRulesCache.map(r => r.support),
+        y: filteredRulesCache.map(r => r.confidence),
+        text: filteredRulesCache.map(r => `${r.antecedent} → ${r.consequent}<br>Lift: ${Number(r.lift).toFixed(2)}x`),
+        mode: "markers",
+        marker: {
+          size: filteredRulesCache.map(r => Math.min(26, Math.max(8, Number(r.lift) * 0.45))),
+          color: filteredRulesCache.map(r => r.lift),
+          colorscale: [[0, "#38BDF8"], [0.5, "#0284C7"], [1, "#D97706"]],
+          opacity: 0.85
+        },
+        hovertemplate: "%{text}<br>Support: %{x:.4f}<br>Confidence: %{y:.1%}<extra></extra>"
+      }], {
+        margin: { l: 48, r: 16, t: 16, b: 40 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Plus Jakarta Sans, sans-serif", color: "#0F172A", size: 11 },
+        xaxis: { title: "Support", gridcolor: "#E2E8F0" },
+        yaxis: { title: "Confidence", tickformat: ".0%", gridcolor: "#E2E8F0" }
+      }, { responsive: true, displayModeBar: false });
+
+      // Top 10 Bar
+      const top10 = filteredRulesCache.slice(0, 10).reverse();
+      Plotly.newPlot("chart-apriori-bar", [{
+        x: top10.map(r => r.lift),
+        y: top10.map(r => `${r.antecedent.slice(0, 20)} → ${r.consequent.slice(0, 20)}`),
+        type: "bar",
+        orientation: "h",
+        marker: { color: "#0284C7" },
+        hovertemplate: "%{y}<br>Lift: %{x:.2f}x<extra></extra>"
+      }], {
+        margin: { l: 175, r: 16, t: 16, b: 36 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Plus Jakarta Sans, sans-serif", color: "#0F172A", size: 10 },
+        xaxis: { title: "Lift (x)", gridcolor: "#E2E8F0" },
+        yaxis: { automargin: true }
+      }, { responsive: true, displayModeBar: false });
+
+      // Table
+      const tbody = document.getElementById("rules-table-body");
+      if (filteredRulesCache.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">Tidak ada aturan yang memenuhi filter saat ini.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filteredRulesCache.slice(0, 100).map(r => {
+        const confPct = (Number(r.confidence) * 100).toFixed(1);
+        return `
+          <tr class="hover:bg-ocean-50/50">
+            <td class="py-2.5 px-3.5 font-semibold text-slate-900">${escapeHtml(r.antecedent)}</td>
+            <td class="py-2.5 px-3.5 font-semibold text-ocean-700">${escapeHtml(r.consequent)}</td>
+            <td class="py-2.5 px-3 text-right text-slate-600">${Number(r.n_transaksi || 0).toLocaleString("id-ID")}</td>
+            <td class="py-2.5 px-3 text-right text-slate-600">${(Number(r.support) * 100).toFixed(2)}%</td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-2">
+                <div class="w-16 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-ocean-600 to-tealbrand-600" style="width:${Math.min(100, confPct)}%"></div>
+                </div>
+                <span class="font-bold text-slate-800">${confPct}%</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3.5 text-right font-extrabold text-amber-700">${Number(r.lift).toFixed(2)}x</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function downloadFilteredRulesCSV() {
+      const headers = ["antecedent", "consequent", "n_transaksi", "support", "confidence", "lift"];
+      const rows = filteredRulesCache.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "umkmind_association_rules_terfilter.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 6. SIMULATOR & CRUD PAKET BUNDLING
+    // =========================================================================
+    function runSimulator() {
+      const selected = document.getElementById("simulator-product-select").value;
+      const container = document.getElementById("simulator-results");
+      if (!selected) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const matches = (appData.Association_Rules || [])
+        .filter(r => r.antecedent.includes(selected) || r.consequent.includes(selected))
+        .sort((a, b) => Number(b.confidence) - Number(a.confidence))
+        .slice(0, 6);
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="col-span-full card-portal p-6 text-center text-xs text-slate-500">Belum ditemukan pasangan langsung untuk produk ini. Coba pilih produk populer lain.</div>`;
+        return;
+      }
+
+      container.innerHTML = matches.map((m, idx) => {
+        const confPct = (Number(m.confidence) * 100).toFixed(1);
+        const liftVal = Number(m.lift).toFixed(2);
+        const bundleMatch = (appData.Rekomendasi_Bundling || []).find(b => b.antecedent === m.antecedent && b.consequent === m.consequent);
+        const priceHtml = bundleMatch && bundleMatch.harga_bundle_normal > 0
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Paket Diskon 10%: £${(bundleMatch.harga_bundle_normal * 0.9).toFixed(2)}</span>`
+          : "";
+
+        return `
+          <div class="card-portal border-t-4 border-t-ocean-600 p-5">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-ocean-100 text-ocean-700 text-[11px] font-extrabold mb-2">Rekomendasi #${idx + 1}</span>
+            <div class="text-sm text-slate-900 leading-snug mb-3">
+              Jika pelanggan membeli <strong>${escapeHtml(m.antecedent)}</strong>, tawarkan bundling dengan
+              <span class="text-ocean-600 font-extrabold">${escapeHtml(m.consequent)}</span>
+            </div>
+            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+              <span>Confidence (Peluang Beli Bersama)</span><span class="text-ocean-600">${confPct}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
+              <div class="h-full bg-gradient-to-r from-ocean-600 to-tealbrand-600" style="width:${Math.min(100, confPct)}%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold">⚡ Lift ${liftVal}x</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${Number(m.n_transaksi || 0)} transaksi</span>
+              ${priceHtml}
+            </div>
+            <div class="rounded-xl bg-ocean-50 border border-ocean-200 p-3 text-xs text-slate-700">
+              💡 <strong>Aksi UMKM:</strong> Pajang berdampingan di etalase atau tawarkan sebagai paket bundling hemat di meja kasir.
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCrudTable() {
+      const bundles = appData.Rekomendasi_Bundling || [];
+      const tbody = document.getElementById("crud-table-body");
+      tbody.innerHTML = bundles.map((b, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3.5 font-bold text-slate-900">${escapeHtml(b.antecedent)}</td>
+          <td class="py-2.5 px-3.5 font-bold text-tealbrand-700">${escapeHtml(b.consequent)}</td>
+          <td class="py-2.5 px-3 text-right font-semibold">${(Number(b.confidence) * 100).toFixed(1)}%</td>
+          <td class="py-2.5 px-3 text-right font-extrabold text-amber-700">${Number(b.lift).toFixed(2)}x</td>
+          <td class="py-2.5 px-3 text-right font-semibold">£${Number(b.harga_bundle_normal || 0).toFixed(2)}</td>
+          <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
+            <button onclick="openCrudModal(${idx})" class="px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-700 font-bold hover:bg-ocean-100 mr-1">Edit</button>
+            <button onclick="deleteCrudItem(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold hover:bg-rose-100">Hapus</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openCrudModal(editIndex = -1) {
+      const modal = document.getElementById("crud-modal");
+      document.getElementById("crud-edit-index").value = editIndex;
+      if (editIndex >= 0) {
+        const item = appData.Rekomendasi_Bundling[editIndex];
+        document.getElementById("crud-modal-title").textContent = "Edit Paket Bundling";
+        document.getElementById("crud-ante").value = item.antecedent;
+        document.getElementById("crud-cons").value = item.consequent;
+        document.getElementById("crud-conf").value = (Number(item.confidence) * 100).toFixed(1);
+        document.getElementById("crud-lift").value = Number(item.lift).toFixed(2);
+        document.getElementById("crud-price").value = Number(item.harga_bundle_normal || 0).toFixed(2);
+      } else {
+        document.getElementById("crud-modal-title").textContent = "Tambah Paket Bundling Baru";
+        document.getElementById("crud-ante").value = "";
+        document.getElementById("crud-cons").value = "";
+        document.getElementById("crud-conf").value = "75.0";
+        document.getElementById("crud-lift").value = "12.5";
+        document.getElementById("crud-price").value = "4.50";
+      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCrudModal() {
+      const modal = document.getElementById("crud-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveCrudItem(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById("crud-edit-index").value, 10);
+      const ante = document.getElementById("crud-ante").value.trim().toUpperCase();
+      const cons = document.getElementById("crud-cons").value.trim().toUpperCase();
+      const conf = parseFloat(document.getElementById("crud-conf").value) / 100.0;
+      const lift = parseFloat(document.getElementById("crud-lift").value);
+      const price = parseFloat(document.getElementById("crud-price").value);
+
+      const entry = {
+        id: idx >= 0 ? appData.Rekomendasi_Bundling[idx].id : `BND-${Date.now()}`,
+        antecedent: ante,
+        consequent: cons,
+        n_transaksi: idx >= 0 ? appData.Rekomendasi_Bundling[idx].n_transaksi : 250,
+        support: idx >= 0 ? appData.Rekomendasi_Bundling[idx].support : 0.0125,
+        confidence: conf,
+        lift: lift,
+        harga_bundle_normal: price,
+        skor_bundling: Number(((conf * 0.5) + (Math.min(lift, 50) / 50 * 0.5)).toFixed(3))
+      };
+
+      if (idx >= 0) {
+        appData.Rekomendasi_Bundling[idx] = entry;
+      } else {
+        appData.Rekomendasi_Bundling.unshift(entry);
+        appData.Association_Rules.unshift(entry);
+      }
+
+      localStorage.setItem(STORAGE_KEY_BUNDLES, JSON.stringify(appData.Rekomendasi_Bundling));
+      closeCrudModal();
+      renderCrudTable();
+      renderBeranda();
+      renderApriori();
+      populateProductSelectors();
+      runSimulator();
+    }
+
+    function deleteCrudItem(idx) {
+      if (!confirm("Hapus paket bundling ini dari daftar?")) return;
+      appData.Rekomendasi_Bundling.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY_BUNDLES, JSON.stringify(appData.Rekomendasi_Bundling));
+      renderCrudTable();
+      renderBeranda();
+    }
+
+    function resetCrudData() {
+      localStorage.removeItem(STORAGE_KEY_BUNDLES);
+      location.reload();
+    }
+
+    function exportUpdatedJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "umkmind_data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 7. POLA MUSIMAN, WILAYAH & STRATEGI
+    // =========================================================================
+    document.getElementById("chk-hide-uk").addEventListener("change", renderWilayahChart);
+
+    function renderMusiman() {
+      const af = appData.Afinitas_Waktu_Tempat_Orang || [];
+      const monthOrder = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+      // Bulanan
+      const bulanMap = {};
+      af.filter(r => r.Dimensi === "Bulan").forEach(r => {
+        bulanMap[r.Grup] = (bulanMap[r.Grup] || 0) + Number(r.Transaksi || 0);
+      });
+      const bulanVals = monthOrder.map(m => bulanMap[m] || 0);
+      Plotly.newPlot("chart-musiman-bulan", [{
+        x: monthOrder,
+        y: bulanVals,
+        type: "bar",
+        marker: { color: monthOrder.map(m => m === "Des" ? "#94A3B8" : (m === "Nov" ? "#0D9488" : "#0284C7")) }
+      }], {
+        margin: { l: 50, r: 16, t: 24, b: 36 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Plus Jakarta Sans, sans-serif", color: "#0F172A", size: 11 },
+        yaxis: { title: "Akumulasi Transaksi", gridcolor: "#E2E8F0" },
+        annotations: [{
+          x: "Des", y: bulanMap["Des"] || 0,
+          text: "s/d 9 Des 2011", showarrow: true, arrowhead: 2, ax: -35, ay: -35,
+          bgcolor: "#FEF3C7", bordercolor: "#D97706", font: { size: 10, color: "#92400E" }
+        }]
+      }, { responsive: true, displayModeBar: false });
+
+      // Heatmap Musiman
+      const bulanRows = af.filter(r => r.Dimensi === "Bulan");
+      const topProds = [...new Set(bulanRows.map(r => r.Produk))].slice(0, 8);
+      const zMatrix = topProds.map(p => monthOrder.map(m => {
+        const found = bulanRows.find(r => r.Produk === p && r.Grup === m);
+        return found ? Number(found.Afinitas) : 1.0;
+      }));
+      Plotly.newPlot("chart-musiman-heatmap", [{
+        z: zMatrix,
+        x: monthOrder,
+        y: topProds.map(p => p.slice(0, 22)),
+        type: "heatmap",
+        colorscale: [[0, "#F0F9FF"], [0.5, "#38BDF8"], [1, "#0369A1"]]
+      }], {
+        margin: { l: 145, r: 16, t: 16, b: 36 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Plus Jakarta Sans, sans-serif", color: "#0F172A", size: 10 },
+        yaxis: { automargin: true }
+      }, { responsive: true, displayModeBar: false });
+
+      renderWilayahChart();
+
+      // Hari
+      const dayOrder = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Minggu"];
+      const hariMap = {};
+      af.filter(r => r.Dimensi === "Hari").forEach(r => hariMap[r.Grup] = (hariMap[r.Grup] || 0) + Number(r.Transaksi || 0));
+      Plotly.newPlot("chart-pola-hari", [{
+        x: dayOrder, y: dayOrder.map(d => hariMap[d] || 0), type: "bar", marker: { color: "#0284C7" }
+      }], {
+        margin: { l: 48, r: 16, t: 16, b: 36 },
+        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Plus Jakarta Sans, sans-serif", color: "#0F172A", size: 11 },
+        yaxis: { gridcolor: "#E2E8F0" }
+      }, { responsive: true, displayModeBar: false });
+
+      // Waktu
+      const timeOrder = ["Pagi (<12)", "Siang (12-14)", "Sore (15-17)", "Malam (>=18)"];
+      const timeMap = {};
+      af.filter(r => r.Dimensi === "Waktu").forEach(r => timeMap[r.Grup] = (timeMap[r.Grup] || 0) + Number(r.Transaksi || 0));
+      Plotly.newPlot("chart-pola-waktu", [{
+        x: timeOrder, y: timeOrder.map(t => timeMap[t] || 0), type: "bar", marker: { color: "#0D9488" }
+      }], {
+        margin: { l: 48, r: 16, t: 16, b: 36 },
+        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Plus Jakarta Sans, sans-serif", color: "#0F172A", size: 11 },
+        yaxis: { gridcolor: "#E2E8F0" }
+      }, { responsive: true, displayModeBar: false });
+
+      // Strategy Cards
+      const recs = appData.Rekomendasi || [];
+      document.getElementById("strategy-cards-grid").innerHTML = recs.map(r => `
+        <div class="card-portal border-l-4 border-l-ocean-600 p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-ocean-600 mb-1">#${r.No} • ${escapeHtml(r.Kategori)}</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(r.Rekomendasi || r.rekomendasi || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderWilayahChart() {
+      const hideUK = document.getElementById("chk-hide-uk").checked;
+      const af = appData.Afinitas_Waktu_Tempat_Orang || [];
+      const negMap = {};
+      af.filter(r => r.Dimensi === "Negara" && (!hideUK || r.Grup !== "United Kingdom")).forEach(r => {
+        negMap[r.Grup] = (negMap[r.Grup] || 0) + Number(r.Transaksi || 0);
+      });
+      const sorted = Object.entries(negMap).sort((a, b) => a[1] - b[1]).slice(-10);
+
+      Plotly.newPlot("chart-wilayah-negara", [{
+        x: sorted.map(s => s[1]),
+        y: sorted.map(s => s[0]),
+        type: "bar",
+        orientation: "h",
+        marker: { color: "#0284C7" }
+      }], {
+        margin: { l: 120, r: 20, t: 16, b: 36 },
+        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Plus Jakarta Sans, sans-serif", color: "#0F172A", size: 11 },
+        xaxis: { title: "Total Transaksi", gridcolor: "#E2E8F0" },
+        yaxis: { automargin: true }
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    // =========================================================================
+    // 8. CHATBOT LOKAL BERBASIS JSON
+    // =========================================================================
+    function initChatbot() {
+      const prompts = [
+        "Paket bundling terbaik?",
+        "Rules dengan Lift tertinggi?",
+        "Produk terlaris berdasarkan pendapatan?",
+        "Tren bulanan & waktu ramai?",
+        "Strategi aksi untuk UMKM?"
+      ];
+      document.getElementById("quick-prompts-bar").innerHTML = prompts.map(p => `
+        <button onclick="sendQuickPrompt('${p}')" class="px-3.5 py-1.5 rounded-full bg-ocean-50 hover:bg-ocean-100 text-ocean-700 border border-ocean-200 text-xs font-bold transition">
+          ${p}
+        </button>
+      `).join("");
+      resetChat();
+    }
+
+    function resetChat() {
+      chatMessages = [{
+        role: "bot",
+        text: "Halo! Saya <strong>Asisten Analitik UMKMind</strong> (100% lokal dari data pemodelan Apriori). Klik pertanyaan cepat di atas atau ketik pertanyaan Anda!"
+      }];
+      renderChatHistory();
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById("chat-input").value = text;
+      handleChatSubmit(new Event("submit"));
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      chatMessages.push({ role: "user", text: escapeHtml(q) });
+      chatMessages.push({ role: "bot", text: generateBotReply(q) });
+      renderChatHistory();
+    }
+
+    function generateBotReply(query) {
+      const q = query.toLowerCase();
+      if (/(rfm|segmen|cluster|kmeans|k-means|klasifikasi)/.test(q)) {
+        return "Maaf, asisten <strong>UMKMind</strong> difokuskan 100% pada <strong>Market Basket Analysis (Apriori)</strong>, <strong>Rekomendasi Bundling</strong>, serta <strong>Pola Waktu & Wilayah</strong>.";
+      }
+      if (/(lift|bundling|paket|rule|aturan)/.test(q)) {
+        const top = (appData.Rekomendasi_Bundling || []).slice(0, 3);
+        return "<strong>Top 3 Paket Bundling Unggulan:</strong><br>" + top.map((b, i) =>
+          `${i + 1}. <strong>${escapeHtml(b.antecedent)} + ${escapeHtml(b.consequent)}</strong> — Confidence ${(Number(b.confidence) * 100).toFixed(1)}%, Lift <strong>${Number(b.lift).toFixed(2)}x</strong>`
+        ).join("<br>");
+      }
+      if (/(terlaris|pendapatan|populer|omzet)/.test(q)) {
+        const topP = (appData.Produk_Terlaris || []).slice(0, 4);
+        return "<strong>Top Produk Terlaris:</strong><br>" + topP.map((p, i) =>
+          `${i + 1}. <strong>${escapeHtml(p.Produk)}</strong> — Pendapatan £${Number(p.Pendapatan).toLocaleString("en-US")} (${Number(p.Transaksi).toLocaleString("id-ID")} transaksi)`
+        ).join("<br>");
+      }
+      if (/(tren|bulan|waktu|ramai|desember)/.test(q)) {
+        return "<strong>Ringkasan Pola Waktu & Musiman:</strong><br>• Puncak penjualan terjadi pada <strong>Oktober–November</strong>.<br>• Angka Desember 2011 hanya tercatat hingga <strong>9 Desember 2011</strong>.<br>• Jam belanja terpadat pada hari kerja (Selasa–Kamis) pukul <strong>10:00–14:00</strong>.";
+      }
+      if (/(strategi|aksi|saran|umkm)/.test(q)) {
+        const recs = (appData.Rekomendasi || []).slice(0, 3);
+        return "<strong>Strategi Aksi UMKM:</strong><br>" + recs.map(r => `• <strong>${escapeHtml(r.Kategori)}:</strong> ${escapeHtml(r.Rekomendasi || r.rekomendasi || "")}`).join("<br>");
+      }
+      // Pencarian nama produk bebas
+      const prodMatch = (appData.Association_Rules || []).filter(r =>
+        r.antecedent.toLowerCase().includes(q) || r.consequent.toLowerCase().includes(q)
+      ).slice(0, 3);
+      if (prodMatch.length > 0) {
+        return "<strong>Hasil Pencarian Aturan Produk:</strong><br>" + prodMatch.map(m =>
+          `• <strong>${escapeHtml(m.antecedent)}</strong> → <strong>${escapeHtml(m.consequent)}</strong> (Conf ${(Number(m.confidence) * 100).toFixed(1)}%, Lift ${Number(m.lift).toFixed(2)}x)`
+        ).join("<br>");
+      }
+      return "Silakan tanyakan seputar <em>paket bundling terbaik</em>, <em>rules dengan Lift tertinggi</em>, <em>produk terlaris</em>, atau ketik nama produk spesifik (contoh: <strong>JUMBO BAG</strong>).";
+    }
+
+    function renderChatHistory() {
+      const box = document.getElementById("chat-history");
+      box.innerHTML = chatMessages.map(m => {
+        if (m.role === "user") {
+          return `<div class="flex justify-end"><div class="max-w-xl rounded-2xl rounded-br-sm bg-ocean-600 text-white px-4 py-2.5 text-xs sm:text-sm font-medium shadow-sm">${m.text}</div></div>`;
+        }
+        return `<div class="flex justify-start"><div class="max-w-2xl rounded-2xl rounded-bl-sm bg-slate-50 border border-slate-200 text-slate-800 px-4 py-3 text-xs sm:text-sm leading-relaxed">${m.text}</div></div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
