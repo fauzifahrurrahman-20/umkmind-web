@@ -88,13 +88,13 @@
       transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
     }
     body.sidebar-collapsed #main-sidebar {
-  width: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  overflow: hidden !important;
-  opacity: 0;
-  pointer-events: none;
-}
+      width: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      overflow: hidden !important;
+      opacity: 0;
+      pointer-events: none;
+    }
 
     /* ================= PAGE THEMATIC BACKGROUNDS ================= */
     .page-bg-beranda {
@@ -247,7 +247,6 @@
 
     <!-- SIDEBAR NAVIGASI KIRI (DENGAN BACKGROUND TEMATIK) -->
     <aside id="main-sidebar" class="sidebar-themed w-full lg:w-72 border-b lg:border-b-0 lg:border-r border-slate-200/90 flex-shrink-0 flex flex-col justify-between p-5 lg:sticky lg:top-0 lg:h-screen z-30 relative overflow-hidden">
-      <!-- Dekorasi Wave Halus di Bawah Sidebar -->
       <svg class="hidden lg:block absolute bottom-0 left-0 w-full opacity-25 pointer-events-none" viewBox="0 0 288 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0 70C55 35 115 110 185 75C235 50 265 60 288 45V120H0V70Z" fill="url(#sidebarWave)"/>
         <defs>
@@ -286,7 +285,7 @@
             <span class="text-base">🕸️</span><span>Eksplorasi Apriori</span>
           </button>
           <button data-page="simulator" class="nav-item btn-anim nav-btn-inactive flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">
-            <span class="text-base">🛍️</span><span>Simulator & CRUD</span>
+            <span class="text-base">🛍️</span><span>Simulator Bundling</span>
           </button>
           <button data-page="musiman" class="nav-item btn-anim nav-btn-inactive flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">
             <span class="text-base">📅</span><span>Pola Musiman & Strategi</span>
@@ -311,7 +310,6 @@
       <!-- TOP NAVBAR (STICKY, COCOK UNTUK PROYEKTOR EXPO) -->
       <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 py-3">
         <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
-          <!-- Kiri: Toggle Mode Expo/Sidebar + Quick Nav saat collapsed -->
           <div class="flex items-center gap-2.5">
             <button id="btn-toggle-sidebar" onclick="toggleExpoSidebar()" title="Sembunyikan/Tampilkan Sidebar (Mode Proyektor Expo)" class="btn-anim hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -320,16 +318,14 @@
               <span id="lbl-expo-mode">Mode Expo</span>
             </button>
 
-            <!-- Quick Nav Pills di Top Navbar (otomatis tampil saat sidebar disembunyikan) -->
             <div id="topbar-quick-nav" class="hidden items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200">
               <button data-page="beranda" class="topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-bold transition">🏠 Beranda</button>
               <button data-page="apriori" class="topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-semibold transition">🕸️ Apriori</button>
-              <button data-page="simulator" class="topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-semibold transition">🛍️ Simulator</button>
+              <button data-page="simulator" class="topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-semibold transition">🛍️ Bundling</button>
               <button data-page="musiman" class="topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-semibold transition">📅 Musiman</button>
             </div>
           </div>
 
-          <!-- Tengah: Pencarian Cepat Produk -->
           <div class="relative flex-1 min-w-[220px] max-w-md">
             <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 text-sm">🔍</span>
             <input
@@ -342,7 +338,6 @@
             <datalist id="product-datalist"></datalist>
           </div>
 
-          <!-- Kanan: Status Badges -->
           <div class="flex items-center gap-2 flex-wrap">
             <span id="data-source-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-ocean-50 text-ocean-700 border border-ocean-200">
               🌐 Online Retail • 38 Negara
@@ -365,7 +360,6 @@
 
           <!-- Hero Banner Tematik Beranda -->
           <div class="rounded-3xl bg-gradient-to-r from-ocean-800 via-ocean-600 to-tealbrand-600 p-6 sm:p-8 text-white shadow-xl shadow-ocean-700/20 relative overflow-hidden">
-            <!-- Ilustrasi SVG Latar Tematik -->
             <svg class="absolute right-0 top-0 h-full w-1/2 opacity-20 pointer-events-none" viewBox="0 0 400 220" fill="none">
               <circle cx="320" cy="40" r="110" stroke="white" stroke-width="1.5" stroke-dasharray="6 6"/>
               <circle cx="320" cy="40" r="65" fill="white" fill-opacity="0.18"/>
@@ -382,12 +376,12 @@
                 Kenali Pola Belanja Pelangganmu.
               </h1>
               <p class="text-sm sm:text-base text-white/90 max-w-2xl mt-2.5 leading-relaxed">
-                Temukan kombinasi produk yang paling sering dibeli bersamaan, kelola paket bundling secara dinamis (CRUD),
+                Temukan kombinasi produk yang paling sering dibeli bersamaan, simulasikan rekomendasi bundling otomatis,
                 dan tingkatkan rata-rata nilai keranjang UMKM berbasis bukti transaksi nyata.
               </p>
               <div class="flex flex-wrap items-center gap-3 mt-6">
                 <button onclick="navigateTo('simulator')" class="btn-anim px-5 py-2.5 rounded-xl bg-white text-ocean-700 font-extrabold text-sm shadow-md hover:bg-ocean-50">
-                  Simulasi & Kelola Bundling →
+                  Buka Simulator Bundling →
                 </button>
                 <button onclick="navigateTo('apriori')" class="btn-anim px-5 py-2.5 rounded-xl bg-white/15 border border-white/40 text-white font-bold text-sm hover:bg-white/25">
                   Eksplorasi Rules Apriori
@@ -396,7 +390,7 @@
             </div>
           </div>
 
-          <!-- 4 KPI CARDS (TIPOGRAFI TEGAS + SKELETON SHIMMER + HOVER) -->
+          <!-- 4 KPI CARDS -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="card-portal card-hover p-5">
               <div class="flex items-center justify-between mb-3">
@@ -442,14 +436,14 @@
 
             <div class="card-portal card-hover p-5">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Paket Bundling Aktif</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Paket Bundling Terpilih</span>
                 <span class="kpi-icon w-11 h-11 rounded-2xl bg-gradient-to-br from-tealbrand-100 to-emerald-100 text-tealbrand-700 flex items-center justify-center text-lg shadow-sm">🎁</span>
               </div>
               <div id="kpi-total-bundles" class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display tracking-tight">
                 <span class="inline-block w-16 h-9 skeleton-shimmer"></span>
               </div>
               <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100 text-xs">
-                <span class="text-slate-500 font-medium">Dapat diedit (CRUD)</span>
+                <span class="text-slate-500 font-medium">Rekomendasi model</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-tealbrand-50 text-tealbrand-700 font-bold">Siap Promo</span>
               </div>
             </div>
@@ -523,7 +517,6 @@
               </div>
             </div>
             <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Skeleton Awal -->
               <div class="card-portal p-4 space-y-3"><div class="h-4 w-1/2 skeleton-shimmer"></div><div class="h-52 w-full skeleton-shimmer"></div></div>
               <div class="card-portal p-4 space-y-3"><div class="h-4 w-1/2 skeleton-shimmer"></div><div class="h-52 w-full skeleton-shimmer"></div></div>
             </div>
@@ -534,7 +527,6 @@
         <!-- HALAMAN 2: EKSPLORASI APRIORI                                       -->
         <!-- =================================================================== -->
         <section id="page-apriori" class="page-section hidden space-y-6">
-          <!-- Banner Header Tematik Apriori -->
           <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-ocean-800 to-indigo-700 p-6 sm:p-7 text-white shadow-lg relative overflow-hidden">
             <svg class="absolute right-0 top-0 h-full w-2/5 opacity-20 pointer-events-none" viewBox="0 0 320 160" fill="none">
               <circle cx="80" cy="40" r="14" stroke="#7DD3FC" stroke-width="2"/>
@@ -642,19 +634,18 @@
         </section>
 
         <!-- =================================================================== -->
-        <!-- HALAMAN 3: SIMULATOR & CRUD PAKET BUNDLING                          -->
+        <!-- HALAMAN 3: SIMULATOR & KATALOG REKOMENDASI BUNDLING                 -->
         <!-- =================================================================== -->
         <section id="page-simulator" class="page-section hidden space-y-6">
-          <!-- Banner Header Tematik Simulator -->
           <div class="rounded-3xl bg-gradient-to-r from-tealbrand-700 via-tealbrand-600 to-ocean-600 p-6 sm:p-7 text-white shadow-lg relative overflow-hidden">
             <svg class="absolute right-0 top-0 h-full w-2/5 opacity-20 pointer-events-none" viewBox="0 0 320 160" fill="none">
               <rect x="170" y="30" width="90" height="90" rx="20" stroke="white" stroke-width="2" transform="rotate(12 170 30)"/>
               <rect x="210" y="45" width="75" height="75" rx="16" fill="white" fill-opacity="0.18" transform="rotate(-8 210 45)"/>
             </svg>
             <div class="relative z-10">
-              <div class="text-xs font-bold uppercase tracking-widest text-tealbrand-100">🛍️ Simulator & CRUD Bundling</div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 font-display">Simulator Kasir & Manajemen Paket Bundling</h1>
-              <p class="text-sm text-white/85 mt-1 max-w-2xl">Simulasikan rekomendasi cross-selling untuk pelanggan serta tambah, ubah, atau hapus katalog bundling UMKM.</p>
+              <div class="text-xs font-bold uppercase tracking-widest text-tealbrand-100">🛍️ Simulator & Rekomendasi Bundling</div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 font-display">Simulator Kasir & Katalog Paket Bundling UMKM</h1>
+              <p class="text-sm text-white/85 mt-1 max-w-2xl">Simulasikan rekomendasi cross-selling otomatis untuk pelanggan serta jelajahi daftar paket bundling unggulan dari model Apriori.</p>
             </div>
           </div>
 
@@ -673,29 +664,21 @@
 
           <div id="simulator-results" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-          <!-- Panel CRUD Katalog Bundling dengan Search & Filter Kategori -->
+          <!-- Katalog Paket Bundling (Read-Only dengan Search & Filter Kategori) -->
           <div class="card-portal p-5 space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <h3 class="text-base font-extrabold text-slate-900 font-display">🛠️ Manajemen Data Paket Bundling (CRUD)</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Perubahan otomatis tersimpan di browser dan dapat diekspor ke <code class="text-ocean-700 font-semibold">umkmind_data.json</code>.</p>
+                <h3 class="text-base font-extrabold text-slate-900 font-display">🎁 Katalog Rekomendasi Paket Bundling Terpilih</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Daftar pasangan produk paling menguntungkan berdasarkan kombinasi skor Confidence dan Lift model Apriori.</p>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="openCrudModal()" class="btn-anim px-3.5 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold">
-                  + Tambah Paket
-                </button>
-                <button onclick="exportUpdatedJSON()" class="btn-anim px-3.5 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold">
-                  💾 Ekspor JSON
-                </button>
-                <button onclick="resetCrudData()" class="btn-anim px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold">
-                  ↺ Reset Awal
-                </button>
-              </div>
+              <button onclick="downloadBundlesCSV()" class="btn-anim self-start lg:self-auto px-4 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold shadow-sm">
+                ⬇️ Unduh Katalog Bundling (CSV)
+              </button>
             </div>
 
-            <!-- Search & Filter Kategori CRUD -->
+            <!-- Search & Filter Kategori Katalog -->
             <div class="flex flex-col sm:flex-row gap-2.5 justify-between">
-              <select id="filter-crud-category" class="px-3.5 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:bg-white focus:border-ocean-600">
+              <select id="filter-bundle-category" class="px-3.5 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:bg-white focus:border-ocean-600">
                 <option value="all">Semua Kategori Paket</option>
                 <option value="prioritas">🏆 Prioritas Tinggi (Conf ≥ 75%)</option>
                 <option value="potensial">🎯 Potensial (Conf 50% – 75%)</option>
@@ -703,7 +686,7 @@
               </select>
               <div class="relative flex-1 sm:max-w-xs">
                 <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-xs">🔍</span>
-                <input id="search-crud-input" type="text" placeholder="Cari nama paket bundling..." class="w-full pl-8 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-ocean-600">
+                <input id="search-bundle-input" type="text" placeholder="Cari nama produk dalam paket..." class="w-full pl-8 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-ocean-600">
               </div>
             </div>
 
@@ -716,10 +699,10 @@
                     <th class="py-3.5 px-3 text-right">Confidence</th>
                     <th class="py-3.5 px-3 text-right">Lift</th>
                     <th class="py-3.5 px-3 text-right">Harga Normal</th>
-                    <th class="py-3.5 px-4 text-center">Aksi CRUD</th>
+                    <th class="py-3.5 px-4 text-right">Saran Promo (-10%)</th>
                   </tr>
                 </thead>
-                <tbody id="crud-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
+                <tbody id="bundles-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
               </table>
             </div>
           </div>
@@ -729,7 +712,6 @@
         <!-- HALAMAN 4: POLA MUSIMAN & STRATEGI                                  -->
         <!-- =================================================================== -->
         <section id="page-musiman" class="page-section hidden space-y-6">
-          <!-- Banner Header Tematik Musiman -->
           <div class="rounded-3xl bg-gradient-to-r from-ocean-700 via-sky-600 to-amber-500 p-6 sm:p-7 text-white shadow-lg relative overflow-hidden">
             <svg class="absolute right-0 top-0 h-full w-2/5 opacity-20 pointer-events-none" viewBox="0 0 320 160" fill="none">
               <path d="M20 120 Q80 40 150 90 T300 35" stroke="white" stroke-width="3" fill="none"/>
@@ -835,9 +817,7 @@
   <!-- FLOATING CHATBOT WIDGET (POJOK KANAN BAWAH)                         -->
   <!-- =================================================================== -->
   <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
-    <!-- Panel Chat Pop-up -->
     <div id="floating-chat-panel" class="hidden mb-3 w-[350px] sm:w-[400px] max-w-[calc(100vw-2.5rem)] rounded-3xl bg-white border border-slate-200 shadow-2xl shadow-slate-900/20 overflow-hidden flex-col">
-      <!-- Header Chat -->
       <div class="bg-gradient-to-r from-ocean-700 via-ocean-600 to-tealbrand-600 px-4 py-3.5 text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-lg">🤖</div>
@@ -855,16 +835,13 @@
         </div>
       </div>
 
-      <!-- Quick Prompts -->
       <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200">
         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">⚡ Pertanyaan Cepat</div>
         <div id="quick-prompts-bar" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- Riwayat Chat -->
       <div id="chat-history" class="p-3.5 space-y-2.5 h-72 overflow-y-auto bg-white"></div>
 
-      <!-- Form Input -->
       <form onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-50 border-t border-slate-200 flex gap-2">
         <input id="chat-input" type="text" placeholder="Tanya bundling, Lift, atau produk..." class="flex-1 px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" required>
         <button type="submit" class="btn-anim px-4 py-2 rounded-xl bg-gradient-to-r from-ocean-600 to-tealbrand-600 text-white text-xs font-bold">
@@ -873,7 +850,6 @@
       </form>
     </div>
 
-    <!-- Floating Action Button (FAB) -->
     <button id="floating-chat-btn" onclick="toggleChatWidget()" class="btn-anim fab-pulse group flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-gradient-to-r from-ocean-600 to-tealbrand-600 text-white shadow-xl shadow-ocean-600/35">
       <span id="fab-icon" class="text-xl leading-none">💬</span>
       <span class="hidden sm:inline text-xs font-extrabold tracking-wide pr-1 font-display">Tanya Asisten</span>
@@ -896,45 +872,6 @@
         <div id="zoom-modal-plotly" class="hidden w-full h-[70vh]"></div>
         <p id="zoom-modal-caption" class="hidden mt-4 text-xs sm:text-sm text-slate-600 bg-ocean-50 border border-ocean-200 rounded-xl px-4 py-2.5 max-w-3xl text-center"></p>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL TAMBAH / EDIT CRUD BUNDLING -->
-  <div id="crud-modal" onclick="if(event.target===this) closeCrudModal()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 chat-drawer-open">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="crud-modal-title" class="text-lg font-extrabold text-slate-900 font-display">Tambah Paket Bundling</h3>
-        <button onclick="closeCrudModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
-      </div>
-      <form onsubmit="saveCrudItem(event)" class="space-y-3.5 text-xs">
-        <input type="hidden" id="crud-edit-index" value="-1">
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Produk Utama (Antecedent)</label>
-          <input id="crud-ante" type="text" required placeholder="Contoh: JUMBO BAG RED RETROSPOT" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-slate-900 uppercase">
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Produk Pasangan (Consequent)</label>
-          <input id="crud-cons" type="text" required placeholder="Contoh: JUMBO BAG PINK POLKADOT" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-slate-900 uppercase">
-        </div>
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Confidence (%)</label>
-            <input id="crud-conf" type="number" step="0.1" min="1" max="100" required value="75.0" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-slate-900">
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Lift (x)</label>
-            <input id="crud-lift" type="number" step="0.1" min="1" required value="12.5" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-slate-900">
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Harga Normal (£)</label>
-            <input id="crud-price" type="number" step="0.01" min="0" required value="4.16" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-slate-900">
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-3">
-          <button type="button" onclick="closeCrudModal()" class="btn-anim px-4 py-2 rounded-xl border border-slate-200 font-bold text-slate-600">Batal</button>
-          <button type="submit" class="btn-anim px-5 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold">Simpan Paket</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -1009,14 +946,13 @@
       Gallery: []
     };
 
-    const STORAGE_KEY_BUNDLES = "umkmind_crud_bundles_v1";
     let appData = structuredClone(FALLBACK_DATA);
     let filteredRulesCache = [];
+    let filteredBundlesCache = [];
     let chatMessages = [];
-    let currentPage = "beranda";
 
     // =========================================================================
-    // 2. INISIALISASI SPLASH, SKELETON & PEMUATAN DATA JSON
+    // 2. INISIALISASI SPLASH & PEMUATAN DATA JSON
     // =========================================================================
     window.addEventListener("DOMContentLoaded", async () => {
       const splash = document.getElementById("splash-screen");
@@ -1047,31 +983,19 @@
         console.info("Menggunakan data bawaan lokal (JSON eksternal belum dimuat).");
       }
 
-      const savedCrud = localStorage.getItem(STORAGE_KEY_BUNDLES);
-      if (savedCrud) {
-        try {
-          const parsed = JSON.parse(savedCrud);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            appData.Rekomendasi_Bundling = parsed;
-          }
-        } catch (_) {}
-      }
-
       initNavigation();
       populateProductSelectors();
       renderBeranda();
       renderApriori();
-      renderCrudTable();
+      renderBundlesTable();
       runSimulator();
       renderMusiman();
       initChatbot();
     });
 
-    // Tutup modal dengan tombol ESC
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeZoomModal();
-        closeCrudModal();
       }
     });
 
@@ -1116,7 +1040,6 @@
     }
 
     function navigateTo(pageSlug) {
-      currentPage = pageSlug;
       document.querySelectorAll(".page-section").forEach(sec => {
         sec.classList.add("hidden");
         sec.classList.remove("page-enter");
@@ -1128,11 +1051,9 @@
         target.classList.add("page-enter");
       }
 
-      // Ganti tema background body sesuai page aktif
       document.body.classList.remove("page-bg-beranda", "page-bg-apriori", "page-bg-simulator", "page-bg-musiman");
       document.body.classList.add("page-bg-" + pageSlug);
 
-      // Update active state di Sidebar
       document.querySelectorAll(".nav-item").forEach(btn => {
         if (btn.dataset.page === pageSlug) {
           btn.classList.remove("nav-btn-inactive");
@@ -1143,7 +1064,6 @@
         }
       });
 
-      // Update active state di Top Navbar Quick Nav
       document.querySelectorAll(".topbar-nav-item").forEach(btn => {
         if (btn.dataset.page === pageSlug) {
           btn.className = "topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-bold bg-ocean-600 text-white shadow-sm transition";
@@ -1298,7 +1218,6 @@
         `).join("");
       }
 
-      // Plotly Scatter Home
       Plotly.newPlot("chart-home-scatter", [{
         x: rules.map(r => r.support),
         y: rules.map(r => r.confidence),
@@ -1321,7 +1240,6 @@
         yaxis: { title: "Confidence", tickformat: ".0%", gridcolor: "#E2E8F0" }
       }, { responsive: true, displayModeBar: false });
 
-      // Gallery PNG dengan Skeleton & Click-to-Zoom Fullscreen
       const galleryGrid = document.getElementById("gallery-grid");
       const items = appData.Gallery || [];
       if (items.length === 0) {
@@ -1486,11 +1404,11 @@
     }
 
     // =========================================================================
-    // 7. SIMULATOR & CRUD PAKET BUNDLING (SEARCH + FILTER KATEGORI)
+    // 7. SIMULATOR & KATALOG PAKET BUNDLING (READ-ONLY)
     // =========================================================================
-    ["search-crud-input", "filter-crud-category"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderCrudTable);
-      document.getElementById(id).addEventListener("change", renderCrudTable);
+    ["search-bundle-input", "filter-bundle-category"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderBundlesTable);
+      document.getElementById(id).addEventListener("change", renderBundlesTable);
     });
 
     function runSimulator() {
@@ -1545,13 +1463,13 @@
       }).join("");
     }
 
-    function renderCrudTable() {
-      const kw = (document.getElementById("search-crud-input")?.value || "").trim().toLowerCase();
-      const cat = document.getElementById("filter-crud-category")?.value || "all";
+    function renderBundlesTable() {
+      const kw = (document.getElementById("search-bundle-input")?.value || "").trim().toLowerCase();
+      const cat = document.getElementById("filter-bundle-category")?.value || "all";
       const bundles = appData.Rekomendasi_Bundling || [];
-      const tbody = document.getElementById("crud-table-body");
+      const tbody = document.getElementById("bundles-table-body");
 
-      const indexed = bundles.map((b, originalIdx) => ({ ...b, originalIdx })).filter(b => {
+      filteredBundlesCache = bundles.filter(b => {
         const confPct = Number(b.confidence) * 100;
         const matchCat =
           cat === "all" ||
@@ -1562,111 +1480,40 @@
         return matchCat && matchKw;
       });
 
-      if (indexed.length === 0) {
+      if (filteredBundlesCache.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">Tidak ada paket bundling yang cocok dengan filter.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = indexed.map(b => `
-        <tr class="hover:bg-ocean-50/40 transition-colors">
-          <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(b.antecedent)}</td>
-          <td class="py-3 px-4 font-bold text-tealbrand-700">${escapeHtml(b.consequent)}</td>
-          <td class="py-3 px-3 text-right font-semibold">${(Number(b.confidence) * 100).toFixed(1)}%</td>
-          <td class="py-3 px-3 text-right font-extrabold text-amber-700">${Number(b.lift).toFixed(2)}x</td>
-          <td class="py-3 px-3 text-right font-semibold">£${Number(b.harga_bundle_normal || 0).toFixed(2)}</td>
-          <td class="py-3 px-4 text-center whitespace-nowrap">
-            <button onclick="openCrudModal(${b.originalIdx})" class="btn-anim px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-700 font-bold hover:bg-ocean-100 mr-1">Edit</button>
-            <button onclick="deleteCrudItem(${b.originalIdx})" class="btn-anim px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold hover:bg-rose-100">Hapus</button>
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = filteredBundlesCache.map(b => {
+        const normalPrice = Number(b.harga_bundle_normal || 0);
+        const promoPrice = normalPrice * 0.9;
+        return `
+          <tr class="hover:bg-ocean-50/40 transition-colors">
+            <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(b.antecedent)}</td>
+            <td class="py-3 px-4 font-bold text-tealbrand-700">${escapeHtml(b.consequent)}</td>
+            <td class="py-3 px-3 text-right font-semibold">${(Number(b.confidence) * 100).toFixed(1)}%</td>
+            <td class="py-3 px-3 text-right font-extrabold text-amber-700">${Number(b.lift).toFixed(2)}x</td>
+            <td class="py-3 px-3 text-right font-semibold text-slate-600">${normalPrice > 0 ? "£" + normalPrice.toFixed(2) : "—"}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              ${normalPrice > 0
+                ? `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-extrabold">£${promoPrice.toFixed(2)}</span>`
+                : `<span class="text-slate-400">—</span>`}
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    function openCrudModal(editIndex = -1) {
-      const modal = document.getElementById("crud-modal");
-      document.getElementById("crud-edit-index").value = editIndex;
-      if (editIndex >= 0) {
-        const item = appData.Rekomendasi_Bundling[editIndex];
-        document.getElementById("crud-modal-title").textContent = "Edit Paket Bundling";
-        document.getElementById("crud-ante").value = item.antecedent;
-        document.getElementById("crud-cons").value = item.consequent;
-        document.getElementById("crud-conf").value = (Number(item.confidence) * 100).toFixed(1);
-        document.getElementById("crud-lift").value = Number(item.lift).toFixed(2);
-        document.getElementById("crud-price").value = Number(item.harga_bundle_normal || 0).toFixed(2);
-      } else {
-        document.getElementById("crud-modal-title").textContent = "Tambah Paket Bundling Baru";
-        document.getElementById("crud-ante").value = "";
-        document.getElementById("crud-cons").value = "";
-        document.getElementById("crud-conf").value = "75.0";
-        document.getElementById("crud-lift").value = "12.5";
-        document.getElementById("crud-price").value = "4.50";
-      }
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeCrudModal() {
-      const modal = document.getElementById("crud-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function saveCrudItem(e) {
-      e.preventDefault();
-      const idx = parseInt(document.getElementById("crud-edit-index").value, 10);
-      const ante = document.getElementById("crud-ante").value.trim().toUpperCase();
-      const cons = document.getElementById("crud-cons").value.trim().toUpperCase();
-      const conf = parseFloat(document.getElementById("crud-conf").value) / 100.0;
-      const lift = parseFloat(document.getElementById("crud-lift").value);
-      const price = parseFloat(document.getElementById("crud-price").value);
-
-      const entry = {
-        id: idx >= 0 ? appData.Rekomendasi_Bundling[idx].id : `BND-${Date.now()}`,
-        antecedent: ante,
-        consequent: cons,
-        n_transaksi: idx >= 0 ? appData.Rekomendasi_Bundling[idx].n_transaksi : 250,
-        support: idx >= 0 ? appData.Rekomendasi_Bundling[idx].support : 0.0125,
-        confidence: conf,
-        lift: lift,
-        harga_bundle_normal: price,
-        skor_bundling: Number(((conf * 0.5) + (Math.min(lift, 50) / 50 * 0.5)).toFixed(3))
-      };
-
-      if (idx >= 0) {
-        appData.Rekomendasi_Bundling[idx] = entry;
-      } else {
-        appData.Rekomendasi_Bundling.unshift(entry);
-        appData.Association_Rules.unshift(entry);
-      }
-
-      localStorage.setItem(STORAGE_KEY_BUNDLES, JSON.stringify(appData.Rekomendasi_Bundling));
-      closeCrudModal();
-      renderCrudTable();
-      renderBeranda();
-      renderApriori();
-      populateProductSelectors();
-      runSimulator();
-    }
-
-    function deleteCrudItem(idx) {
-      if (!confirm("Hapus paket bundling ini dari daftar?")) return;
-      appData.Rekomendasi_Bundling.splice(idx, 1);
-      localStorage.setItem(STORAGE_KEY_BUNDLES, JSON.stringify(appData.Rekomendasi_Bundling));
-      renderCrudTable();
-      renderBeranda();
-    }
-
-    function resetCrudData() {
-      localStorage.removeItem(STORAGE_KEY_BUNDLES);
-      location.reload();
-    }
-
-    function exportUpdatedJSON() {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json;charset=utf-8;" });
+    function downloadBundlesCSV() {
+      const headers = ["antecedent", "consequent", "confidence", "lift", "harga_bundle_normal", "skor_bundling"];
+      const rows = filteredBundlesCache.map(b => headers.map(h => `"${String(b[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "umkmind_data.json";
+      a.download = "umkmind_katalog_bundling.csv";
       a.click();
       URL.revokeObjectURL(url);
     }
