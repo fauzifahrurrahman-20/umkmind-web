@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -24,17 +24,24 @@
               100: '#E0F2FE',
               200: '#BAE6FD',
               300: '#7DD3FC',
+              400: '#38BDF8',
               500: '#0EA5E9',
               600: '#0284C7',
               700: '#0369A1',
               800: '#075985',
+              900: '#0C4A6E',
             },
             tealbrand: {
               50: '#F0FDFA',
               100: '#CCFBF1',
+              200: '#99F6E4',
+              300: '#5EEAD4',
+              400: '#2DD4BF',
               500: '#14B8A6',
               600: '#0D9488',
               700: '#0F766E',
+              800: '#115E59',
+              900: '#134E4A',
             }
           }
         }
@@ -50,13 +57,12 @@
       color: #0F172A;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
-      perspective: 1600px;
     }
     h1, h2, h3, h4, .font-display {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* ================= AMBIENT BLOBS & THREE.JS BACKDROP ================= */
+    /* ================= AMBIENT BLOBS (RINGAN TANPA FILTER BLUR) & THREE.JS BACKDROP ================= */
     #three-bg-canvas {
       position: fixed;
       inset: 0;
@@ -64,7 +70,7 @@
       height: 100vh;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.72;
+      opacity: 0.65;
     }
     .ambient-orbs {
       position: fixed;
@@ -76,56 +82,42 @@
     .ambient-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(75px);
-      opacity: 0.48;
-      will-change: transform;
-    }
-    @keyframes orbDriftA {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(45px, 30px) scale(1.08); }
-    }
-    @keyframes orbDriftB {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-40px, -35px) scale(1.1); }
+      opacity: 0.55;
     }
     .orb-1 {
-      width: 440px; height: 440px;
-      top: -110px; right: -80px;
-      background: radial-gradient(circle, rgba(14, 165, 233, 0.55) 0%, rgba(56, 189, 248, 0.08) 70%);
-      animation: orbDriftA 14s ease-in-out infinite;
+      width: 620px; height: 620px;
+      top: -200px; right: -160px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.34) 0%, rgba(56, 189, 248, 0.10) 42%, transparent 72%);
     }
     .orb-2 {
-      width: 480px; height: 480px;
-      bottom: -140px; left: 8%;
-      background: radial-gradient(circle, rgba(20, 184, 166, 0.45) 0%, rgba(45, 212, 191, 0.06) 70%);
-      animation: orbDriftB 17s ease-in-out infinite;
+      width: 660px; height: 660px;
+      bottom: -220px; left: 2%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(45, 212, 191, 0.08) 42%, transparent 72%);
     }
     .orb-3 {
-      width: 340px; height: 340px;
-      top: 38%; left: 52%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(129, 140, 248, 0.04) 70%);
-      animation: orbDriftA 19s ease-in-out infinite reverse;
+      width: 520px; height: 520px;
+      top: 30%; left: 48%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(129, 140, 248, 0.05) 45%, transparent 72%);
     }
 
-    /* ================= SMOOTH SPLASH SCREEN ================= */
+    /* ================= SMOOTH SPLASH SCREEN (RINGAN & SELALU MUNCUL) ================= */
     #splash-screen {
       background:
         radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
         radial-gradient(circle at 80% 80%, rgba(13, 148, 136, 0.20), transparent 48%),
         linear-gradient(135deg, #F8FBFF 0%, #E8F4FD 52%, #E6F8F5 100%);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
     #splash-screen.splash-exit {
       opacity: 0;
-      transform: scale(1.04);
-      filter: blur(8px);
+      transform: scale(1.03);
       pointer-events: none;
     }
     @keyframes splashEnter {
-      0% { opacity: 0; transform: translateY(22px) scale(0.94); filter: blur(6px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes splashRingSpin {
       0% { transform: rotate(0deg); }
@@ -133,18 +125,18 @@
     }
     @keyframes splashProgressSmooth {
       0% { width: 0%; }
-      35% { width: 52%; }
-      75% { width: 86%; }
+      35% { width: 54%; }
+      75% { width: 88%; }
       100% { width: 100%; }
     }
     .animate-splash-card {
-      animation: splashEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: splashEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .splash-ring {
       animation: splashRingSpin 9s linear infinite;
     }
     .animate-splash-bar {
-      animation: splashProgressSmooth 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: splashProgressSmooth 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ================= SKELETON SHIMMER ================= */
@@ -161,31 +153,31 @@
 
     /* ================= FLOATING & MOTION ANIMATIONS ================= */
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-9px) rotate(1.5deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
     @keyframes floatReverse {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(8px) rotate(-2deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
     }
     @keyframes pulseLink {
       0%, 100% { stroke-dashoffset: 0; opacity: 0.45; }
-      50% { stroke-dashoffset: 18; opacity: 0.95; }
+      50% { stroke-dashoffset: 18; opacity: 0.9; }
     }
-    .animate-float-slow { animation: floatSlow 4.8s ease-in-out infinite; }
-    .animate-float-rev { animation: floatReverse 5.4s ease-in-out infinite; }
-    .animate-dash-flow { stroke-dasharray: 6 6; animation: pulseLink 3s linear infinite; }
+    .animate-float-slow { animation: floatSlow 5.2s ease-in-out infinite; }
+    .animate-float-rev { animation: floatReverse 5.8s ease-in-out infinite; }
+    .animate-dash-flow { stroke-dasharray: 6 6; animation: pulseLink 3.2s linear infinite; }
 
     /* ================= SIDEBAR GLASS & THEMED BACKGROUND ================= */
     .sidebar-themed {
       background:
-        radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 100% 100%, rgba(13, 148, 136, 0.18) 0%, transparent 48%),
-        rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      box-shadow: 8px 0 32px -12px rgba(15, 23, 42, 0.10);
-      transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+        radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(13, 148, 136, 0.16) 0%, transparent 48%),
+        rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 8px 0 28px -12px rgba(15, 23, 42, 0.09);
+      transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
     }
     body.sidebar-collapsed #main-sidebar {
       width: 0 !important;
@@ -218,86 +210,83 @@
         radial-gradient(at 6% 24%, rgba(2, 132, 199, 0.14) 0px, transparent 44%);
     }
 
-    /* ================= GLASSMORPHISM & TINTED TEXTURED CARDS ================= */
+    /* ================= TRANSLUCENT TINTED TEXTURED CARDS (OPTIMIZED GPU) ================= */
     .card-portal {
       position: relative;
       background:
-        radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.12) 0%, transparent 48%),
-        radial-gradient(circle at 0% 100%, rgba(13, 148, 136, 0.10) 0%, transparent 48%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(238, 247, 255, 0.64) 100%);
-      backdrop-filter: blur(16px) saturate(165%);
-      -webkit-backdrop-filter: blur(16px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+        radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.11) 0%, transparent 48%),
+        radial-gradient(circle at 0% 100%, rgba(13, 148, 136, 0.09) 0%, transparent 48%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 248, 255, 0.86) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       border-bottom: 3px solid rgba(125, 211, 252, 0.55);
       border-radius: 22px;
       box-shadow:
-        0 12px 32px -12px rgba(15, 23, 42, 0.11),
-        0 4px 12px -4px rgba(2, 132, 199, 0.08),
-        inset 0 1px 1px rgba(255, 255, 255, 0.92);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease;
+        0 10px 26px -12px rgba(15, 23, 42, 0.10),
+        0 4px 10px -4px rgba(2, 132, 199, 0.07),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease;
     }
 
-    /* Variasi Background Card per Kategori / Halaman (Bukan Putih Polos) */
+    /* Variasi Background Card per Kategori / Halaman */
     .card-bg-ocean {
       background:
-        radial-gradient(circle at 95% 8%, rgba(14, 165, 233, 0.20) 0%, transparent 52%),
-        radial-gradient(circle at 5% 95%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 95% 8%, rgba(14, 165, 233, 0.18) 0%, transparent 52%),
+        radial-gradient(circle at 5% 95%, rgba(56, 189, 248, 0.10) 0%, transparent 50%),
         url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%230284C7' fill-opacity='0.08'/%3E%3C/svg%3E"),
-        linear-gradient(145deg, rgba(240, 249, 255, 0.84) 0%, rgba(224, 242, 254, 0.62) 100%);
+        linear-gradient(145deg, rgba(244, 250, 255, 0.94) 0%, rgba(229, 244, 254, 0.88) 100%);
       border-bottom-color: rgba(14, 165, 233, 0.45);
     }
     .card-bg-teal {
       background:
-        radial-gradient(circle at 95% 8%, rgba(20, 184, 166, 0.20) 0%, transparent 52%),
-        radial-gradient(circle at 5% 95%, rgba(14, 165, 233, 0.10) 0%, transparent 50%),
+        radial-gradient(circle at 95% 8%, rgba(20, 184, 166, 0.18) 0%, transparent 52%),
+        radial-gradient(circle at 5% 95%, rgba(14, 165, 233, 0.09) 0%, transparent 50%),
         url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='12' y='12' width='3' height='3' rx='1' fill='%230D9488' fill-opacity='0.08'/%3E%3C/svg%3E"),
-        linear-gradient(145deg, rgba(240, 253, 250, 0.86) 0%, rgba(204, 251, 241, 0.56) 100%);
+        linear-gradient(145deg, rgba(242, 253, 251, 0.95) 0%, rgba(215, 251, 244, 0.86) 100%);
       border-bottom-color: rgba(13, 148, 136, 0.45);
     }
     .card-bg-amber {
       background:
-        radial-gradient(circle at 95% 8%, rgba(245, 158, 11, 0.20) 0%, transparent 54%),
-        radial-gradient(circle at 5% 95%, rgba(251, 191, 36, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 95% 8%, rgba(245, 158, 11, 0.18) 0%, transparent 54%),
+        radial-gradient(circle at 5% 95%, rgba(251, 191, 36, 0.10) 0%, transparent 50%),
         url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30L30 0H15L0 15M30 30V15L15 30' fill='%23D97706' fill-opacity='0.035'/%3E%3C/svg%3E"),
-        linear-gradient(145deg, rgba(255, 251, 235, 0.86) 0%, rgba(254, 243, 199, 0.55) 100%);
+        linear-gradient(145deg, rgba(255, 252, 240, 0.95) 0%, rgba(254, 246, 212, 0.86) 100%);
       border-bottom-color: rgba(245, 158, 11, 0.45);
     }
     .card-bg-indigo {
       background:
-        radial-gradient(circle at 95% 8%, rgba(99, 102, 241, 0.18) 0%, transparent 54%),
-        radial-gradient(circle at 5% 95%, rgba(14, 165, 233, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 95% 8%, rgba(99, 102, 241, 0.16) 0%, transparent 54%),
+        radial-gradient(circle at 5% 95%, rgba(14, 165, 233, 0.10) 0%, transparent 50%),
         url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='6' cy='6' r='1.3' fill='%234F46E5' fill-opacity='0.08'/%3E%3Ccircle cx='24' cy='20' r='1.3' fill='%230284C7' fill-opacity='0.08'/%3E%3C/svg%3E"),
-        linear-gradient(145deg, rgba(238, 242, 255, 0.85) 0%, rgba(224, 231, 255, 0.58) 100%);
+        linear-gradient(145deg, rgba(242, 245, 255, 0.95) 0%, rgba(230, 236, 255, 0.86) 100%);
       border-bottom-color: rgba(99, 102, 241, 0.42);
     }
     .card-bg-glass-mesh {
       background:
-        radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.11) 0%, transparent 45%),
-        radial-gradient(circle at 100% 100%, rgba(20, 184, 166, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(20, 184, 166, 0.10) 0%, transparent 45%),
         url("data:image/svg+xml,%3Csvg width='36' height='36' viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 18h36M18 0v36' stroke='%230284C7' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E"),
-        linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(240, 249, 255, 0.68) 100%);
+        linear-gradient(155deg, rgba(255, 255, 255, 0.93) 0%, rgba(242, 249, 255, 0.88) 100%);
     }
 
     .card-hover:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       box-shadow:
-        0 22px 40px -14px rgba(2, 132, 199, 0.22),
-        0 8px 16px -6px rgba(15, 23, 42, 0.08),
+        0 18px 34px -14px rgba(2, 132, 199, 0.20),
+        0 6px 14px -6px rgba(15, 23, 42, 0.08),
         inset 0 1px 1px rgba(255, 255, 255, 1);
       border-color: rgba(125, 211, 252, 0.95);
     }
 
-    /* Interactive Tilt Surface */
+    /* Interactive Tilt Surface (Ringan) */
     .tilt-surface {
       position: relative;
       transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    .tilt-surface .depth-1 { transform: translateZ(18px); }
-    .tilt-surface .depth-2 { transform: translateZ(30px); }
+    .tilt-surface .depth-1 { transform: translateZ(14px); }
+    .tilt-surface .depth-2 { transform: translateZ(24px); }
     .tilt-surface::before {
       content: "";
       position: absolute;
@@ -305,22 +294,22 @@
       border-radius: inherit;
       background: radial-gradient(
         circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.58) 0%,
-        rgba(125, 211, 252, 0.16) 28%,
+        rgba(255, 255, 255, 0.50) 0%,
+        rgba(125, 211, 252, 0.14) 28%,
         transparent 65%
       );
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
       pointer-events: none;
       z-index: 2;
     }
     .tilt-surface:hover::before { opacity: 1; }
     .tilt-surface:hover .kpi-icon {
-      transform: translateZ(36px) scale(1.12) rotate(-6deg);
+      transform: translateZ(28px) scale(1.10) rotate(-5deg);
     }
     .kpi-icon {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 8px 16px -6px rgba(2, 132, 199, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.75);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 16px -6px rgba(2, 132, 199, 0.26), inset 0 2px 3px rgba(255, 255, 255, 0.75);
     }
 
     /* ================= TACTILE BUTTONS ================= */
@@ -328,26 +317,26 @@
       position: relative;
       overflow: hidden;
       transform: translateY(0);
-      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.12), 0 8px 16px -6px rgba(2, 132, 199, 0.22);
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.16s ease,
-                  background-color 0.2s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.12), 0 8px 16px -6px rgba(2, 132, 199, 0.20);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.15s ease,
+                  background-color 0.18s ease;
     }
     .btn-anim:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.12), 0 12px 22px -6px rgba(2, 132, 199, 0.36);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.12), 0 12px 20px -6px rgba(2, 132, 199, 0.32);
     }
     .btn-anim:active {
       transform: translateY(2px) scale(0.98);
-      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.15), 0 3px 8px -4px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.15), 0 3px 8px -4px rgba(2, 132, 199, 0.22);
     }
     .btn-anim::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.36) 50%, transparent 75%);
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.34) 50%, transparent 75%);
       transform: translateX(-100%);
-      transition: transform 0.55s ease;
+      transition: transform 0.5s ease;
       pointer-events: none;
     }
     .btn-anim:hover::after { transform: translateX(100%); }
@@ -356,17 +345,16 @@
     .nav-btn-active {
       background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
       color: #FFFFFF;
-      box-shadow: 0 4px 0 #0369A1, 0 10px 20px -6px rgba(2, 132, 199, 0.45);
+      box-shadow: 0 4px 0 #0369A1, 0 10px 20px -6px rgba(2, 132, 199, 0.42);
     }
     .nav-btn-inactive {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.85);
       color: #334155;
-      border: 1px solid rgba(203, 213, 225, 0.8);
+      border: 1px solid rgba(203, 213, 225, 0.85);
       box-shadow: 0 3px 0 rgba(203, 213, 225, 0.65);
     }
     .nav-btn-inactive:hover {
-      background: rgba(224, 242, 254, 0.9);
+      background: rgba(224, 242, 254, 0.95);
       color: #0369A1;
       border-color: #7DD3FC;
       transform: translateX(4px) translateY(-1px);
@@ -376,42 +364,42 @@
     @keyframes pageEnter {
       from {
         opacity: 0;
-        transform: perspective(1200px) rotateX(3.5deg) translateY(16px) scale(0.988);
+        transform: translateY(12px) scale(0.992);
       }
       to {
         opacity: 1;
-        transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+        transform: translateY(0) scale(1);
       }
     }
     .page-enter {
-      animation: pageEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: pageEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* ================= FLOATING CHATBOT ================= */
     @keyframes fabLevitate {
       0%, 100% {
         transform: translateY(0px);
-        box-shadow: 0 6px 0 #0369A1, 0 14px 28px -6px rgba(2, 132, 199, 0.45);
+        box-shadow: 0 6px 0 #0369A1, 0 12px 24px -6px rgba(2, 132, 199, 0.42);
       }
       50% {
-        transform: translateY(-6px);
-        box-shadow: 0 10px 0 #0369A1, 0 22px 36px -8px rgba(2, 132, 199, 0.55);
+        transform: translateY(-5px);
+        box-shadow: 0 9px 0 #0369A1, 0 18px 30px -8px rgba(2, 132, 199, 0.50);
       }
     }
-    .fab-float { animation: fabLevitate 3.2s ease-in-out infinite; }
+    .fab-float { animation: fabLevitate 3.4s ease-in-out infinite; }
     .fab-float:hover { animation-play-state: paused; transform: translateY(-4px) scale(1.04); }
 
     @keyframes popUpDrawer {
-      from { opacity: 0; transform: perspective(900px) rotateX(8deg) translateY(18px) scale(0.95); }
-      to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .chat-drawer-open {
-      animation: popUpDrawer 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popUpDrawer 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .gauge-ring {
       box-shadow:
-        0 12px 24px -8px rgba(2, 132, 199, 0.35),
+        0 10px 20px -8px rgba(2, 132, 199, 0.32),
         inset 0 2px 6px rgba(255, 255, 255, 0.65);
     }
 
@@ -424,7 +412,7 @@
 </head>
 <body class="antialiased selection:bg-ocean-100 selection:text-ocean-700 page-bg-beranda">
 
-  <!-- LATAR AMBIENT GLASSMORPHISM & THREE.JS WEBGL -->
+  <!-- LATAR AMBIENT RINGAN & THREE.JS WEBGL -->
   <div class="ambient-orbs" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
@@ -432,7 +420,7 @@
   </div>
   <canvas id="three-bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- SMOOTH SPLASH SCREEN -->
+  <!-- SMOOTH SPLASH SCREEN (SELALU MUNCUL SAAT BUKA / REFRESH) -->
   <div id="splash-screen" class="fixed inset-0 z-[70] flex items-center justify-center px-6">
     <div class="animate-splash-card text-center max-w-md w-full">
       <div class="relative w-24 h-24 mx-auto mb-6 flex items-center justify-center">
@@ -444,19 +432,19 @@
         </div>
       </div>
 
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-ocean-200/80 text-ocean-700 text-[11px] font-extrabold tracking-widest uppercase mb-2.5 shadow-sm">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 border border-ocean-200/80 text-ocean-700 text-[11px] font-extrabold tracking-widest uppercase mb-2.5 shadow-sm">
         ✨ Smart Market Basket Analytics
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 font-display">UMKMind</h1>
       <p class="text-sm font-medium text-slate-600 mt-1.5 mb-6">Memuat pola belanja & rekomendasi bundling UMKM...</p>
 
-      <div class="w-64 h-2 bg-white/80 rounded-full overflow-hidden mx-auto shadow-inner border border-slate-200/80 mb-7">
+      <div class="w-64 h-2 bg-white/85 rounded-full overflow-hidden mx-auto shadow-inner border border-slate-200/80 mb-7">
         <div class="h-full bg-gradient-to-r from-ocean-600 via-sky-400 to-tealbrand-500 rounded-full animate-splash-bar"></div>
       </div>
 
       <!-- Institutional Badge Logo Teknokrat di Splash Screen -->
-      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 shadow-md">
-        <img src="./Logo Teknokrat.png" alt="Logo Universitas Teknokrat Indonesia" class="w-8 h-8 object-contain drop-shadow-xs" onerror="this.style.display='none'">
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/90 border border-white shadow-md">
+        <img src="./Logo Teknokrat.png" alt="Logo Universitas Teknokrat Indonesia" class="w-8 h-8 object-contain" onerror="this.style.display='none'">
         <div class="text-left">
           <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-none">Dikembangkan di</div>
           <div class="text-xs font-extrabold text-slate-800 font-display mt-0.5">Universitas Teknokrat Indonesia</div>
@@ -468,8 +456,8 @@
   <!-- LAYOUT UTAMA PORTAL -->
   <div class="relative z-10 min-h-screen flex flex-col lg:flex-row">
 
-    <!-- SIDEBAR NAVIGASI KIRI (FROSTED GLASS) -->
-    <aside id="main-sidebar" class="sidebar-themed w-full lg:w-72 border-b lg:border-b-0 lg:border-r border-white/70 flex-shrink-0 flex flex-col justify-between p-5 lg:sticky lg:top-0 lg:h-screen z-30 relative overflow-hidden">
+    <!-- SIDEBAR NAVIGASI KIRI -->
+    <aside id="main-sidebar" class="sidebar-themed w-full lg:w-72 border-b lg:border-b-0 lg:border-r border-white/80 flex-shrink-0 flex flex-col justify-between p-5 lg:sticky lg:top-0 lg:h-screen z-30 relative overflow-hidden">
       <svg class="hidden lg:block absolute bottom-0 left-0 w-full opacity-20 pointer-events-none" viewBox="0 0 288 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0 70C55 35 115 110 185 75C235 50 265 60 288 45V120H0V70Z" fill="url(#sidebarWave)"/>
         <defs>
@@ -485,7 +473,7 @@
         <div class="tilt-surface rounded-2xl bg-gradient-to-br from-ocean-600 via-ocean-700 to-tealbrand-600 p-4 mb-6 text-white shadow-xl shadow-ocean-600/25 border-b-4 border-ocean-800 relative overflow-hidden">
           <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/15 animate-float-slow"></div>
           <div class="flex items-center gap-3 mb-2 relative z-10 depth-1">
-            <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm border border-white/35 flex items-center justify-center text-white shadow-md">
+            <div class="w-11 h-11 rounded-xl bg-white/20 border border-white/35 flex items-center justify-center text-white shadow-md">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 0 1 6 0v2"/>
               </svg>
@@ -527,21 +515,21 @@
       </div>
     </aside>
 
-    <!-- AREA KONTEN KANAN (TOP NAVBAR GLASS + MAIN CONTENT) -->
+    <!-- AREA KONTEN KANAN (TOP NAVBAR + MAIN CONTENT) -->
     <div class="flex-1 min-w-0 flex flex-col">
 
-      <!-- TOP NAVBAR (STICKY GLASS + LOGO TEKNOKRAT) -->
-      <header class="sticky top-0 z-20 bg-white/70 backdrop-blur-xl border-b border-white/80 px-4 sm:px-6 lg:px-8 py-3 shadow-sm">
+      <!-- TOP NAVBAR (STICKY + LOGO TEKNOKRAT) -->
+      <header class="sticky top-0 z-20 bg-white/88 backdrop-blur-md border-b border-white/90 px-4 sm:px-6 lg:px-8 py-3 shadow-sm">
         <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
-            <button id="btn-toggle-sidebar" onclick="toggleExpoSidebar()" title="Sembunyikan/Tampilkan Sidebar (Mode Proyektor Expo)" class="btn-anim hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200/80 text-xs font-bold">
+            <button id="btn-toggle-sidebar" onclick="toggleExpoSidebar()" title="Sembunyikan/Tampilkan Sidebar (Mode Proyektor Expo)" class="btn-anim hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200/90 text-xs font-bold">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
               </svg>
               <span id="lbl-expo-mode">Mode Expo</span>
             </button>
 
-            <div id="topbar-quick-nav" class="hidden items-center gap-1.5 bg-white/80 backdrop-blur-md p-1 rounded-xl border border-slate-200/80">
+            <div id="topbar-quick-nav" class="hidden items-center gap-1.5 bg-white/90 p-1 rounded-xl border border-slate-200/80">
               <button data-page="beranda" class="topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-bold transition">🏠 Beranda</button>
               <button data-page="apriori" class="topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-semibold transition">🕸️ Apriori</button>
               <button data-page="simulator" class="topbar-nav-item px-3 py-1.5 rounded-lg text-xs font-semibold transition">🛍️ Bundling</button>
@@ -556,21 +544,21 @@
               list="product-datalist"
               type="text"
               placeholder="Cari cepat produk bundling (cth: JUMBO BAG)..."
-              class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-white/80 backdrop-blur-md border border-slate-200/90 rounded-full text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100 transition"
+              class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-white border border-slate-200/90 rounded-full text-slate-900 placeholder-slate-400 focus:outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100 transition"
             />
             <datalist id="product-datalist"></datalist>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="data-source-badge" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-ocean-50/90 text-ocean-700 border border-ocean-200/90 shadow-xs">
+            <span id="data-source-badge" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-ocean-50 text-ocean-700 border border-ocean-200/90 shadow-xs">
               🌐 Online Retail • 38 Negara
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50/90 text-emerald-700 border border-emerald-200/90 shadow-xs">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/90 shadow-xs">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               Apriori Aktif
             </span>
             <!-- Institutional Co-Branding Logo Teknokrat di Top Navbar -->
-            <div class="inline-flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-sm" title="Universitas Teknokrat Indonesia">
+            <div class="inline-flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-sm" title="Universitas Teknokrat Indonesia">
               <img src="./Logo Teknokrat.png" alt="Logo Universitas Teknokrat Indonesia" class="w-7 h-7 object-contain" onerror="this.style.display='none'">
               <div class="hidden sm:block leading-tight">
                 <div class="text-[9px] font-bold uppercase tracking-wider text-rose-700">Universitas</div>
@@ -589,17 +577,16 @@
         <!-- =================================================================== -->
         <section id="page-beranda" class="page-section page-enter space-y-6">
 
-          <!-- Hero Banner dengan Three.js Interactive Network -->
-          <div class="tilt-surface rounded-3xl bg-gradient-to-r from-ocean-800 via-ocean-600 to-tealbrand-600 p-6 sm:p-8 text-white shadow-2xl shadow-ocean-700/25 border-b-4 border-ocean-900/40 relative overflow-hidden">
-            <!-- Canvas Three.js Interaktif di dalam Hero -->
+          <!-- Hero Banner dengan Three.js Interactive Network (Auto-Pause saat off-screen) -->
+          <div id="hero-banner" class="tilt-surface rounded-3xl bg-gradient-to-r from-ocean-800 via-ocean-600 to-tealbrand-600 p-6 sm:p-8 text-white shadow-2xl shadow-ocean-700/25 border-b-4 border-ocean-900/40 relative overflow-hidden">
             <canvas id="three-hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
               <div class="lg:col-span-8 depth-1">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-[11px] font-bold tracking-wider uppercase mb-3 backdrop-blur-md">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-[11px] font-bold tracking-wider uppercase mb-3">
                   ✨ SMART MARKET BASKET ANALYSIS • APRIORI
                 </div>
-                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-2xl font-display drop-shadow-xs">
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-2xl font-display">
                   Kenali Pola Belanja Pelangganmu Lebih Mendalam.
                 </h1>
                 <p class="text-sm sm:text-base text-white/90 max-w-2xl mt-2.5 leading-relaxed">
@@ -610,32 +597,32 @@
                   <button onclick="navigateTo('simulator')" class="btn-anim px-5 py-2.5 rounded-xl bg-white text-ocean-700 font-extrabold text-sm hover:bg-ocean-50">
                     Buka Simulator Bundling →
                   </button>
-                  <button onclick="navigateTo('apriori')" class="btn-anim px-5 py-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/40 text-white font-bold text-sm hover:bg-white/25">
+                  <button onclick="navigateTo('apriori')" class="btn-anim px-5 py-2.5 rounded-xl bg-white/15 border border-white/40 text-white font-bold text-sm hover:bg-white/25">
                     🕸️ Eksplorasi Apriori
                   </button>
                 </div>
               </div>
 
-              <!-- Floating Glass Metric Badges di Kanan Hero -->
+              <!-- Floating Metric Badges di Kanan Hero -->
               <div class="hidden lg:flex lg:col-span-4 items-center justify-center relative h-48 depth-2">
-                <div class="animate-float-slow w-28 h-28 rounded-3xl bg-white/18 backdrop-blur-lg border border-white/40 shadow-2xl flex flex-col items-center justify-center text-center p-3">
-                  <span class="text-4xl mb-1 drop-shadow-md">🛍️</span>
+                <div class="animate-float-slow w-28 h-28 rounded-3xl bg-white/20 border border-white/40 shadow-2xl flex flex-col items-center justify-center text-center p-3">
+                  <span class="text-4xl mb-1">🛍️</span>
                   <span class="text-[10px] font-extrabold uppercase tracking-wider text-white">Smart Bundle</span>
                 </div>
-                <div class="animate-float-rev absolute top-1 left-2 px-3 py-1.5 rounded-2xl bg-white/95 backdrop-blur-md text-ocean-800 shadow-xl border-b-2 border-ocean-200 text-xs font-extrabold flex items-center gap-1.5">
+                <div class="animate-float-rev absolute top-1 left-2 px-3 py-1.5 rounded-2xl bg-white text-ocean-800 shadow-xl border-b-2 border-ocean-200 text-xs font-extrabold flex items-center gap-1.5">
                   <span>⚡</span><span>Lift 77.2x</span>
                 </div>
-                <div class="animate-float-slow absolute bottom-1 right-1 px-3 py-1.5 rounded-2xl bg-tealbrand-50/95 backdrop-blur-md text-tealbrand-800 shadow-xl border-b-2 border-tealbrand-200 text-xs font-extrabold flex items-center gap-1.5">
+                <div class="animate-float-slow absolute bottom-1 right-1 px-3 py-1.5 rounded-2xl bg-tealbrand-50 text-tealbrand-800 shadow-xl border-b-2 border-tealbrand-200 text-xs font-extrabold flex items-center gap-1.5">
                   <span>🎁</span><span>Diskon -10%</span>
                 </div>
-                <div class="animate-float-rev absolute bottom-5 left-0 px-2.5 py-1 rounded-xl bg-amber-100/95 text-amber-900 shadow-lg text-[11px] font-extrabold">
+                <div class="animate-float-rev absolute bottom-5 left-0 px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 shadow-lg text-[11px] font-extrabold">
                   🎯 Conf 92%
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 4 KPI CARDS (GLASSMORPHISM + BACKGROUND TEMATIK) -->
+          <!-- 4 KPI CARDS (BACKGROUND TEMATIK RINGAN) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
             <div class="card-portal card-bg-ocean tilt-surface p-5">
               <div class="flex items-center justify-between mb-3 depth-1">
@@ -647,7 +634,7 @@
               </div>
               <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-ocean-200/60 text-xs depth-1">
                 <span class="text-slate-600 font-medium">Aturan tervalidasi</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-ocean-700 font-bold border border-ocean-200/70">100% Apriori</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-ocean-700 font-bold border border-ocean-200/70">100% Apriori</span>
               </div>
             </div>
 
@@ -661,7 +648,7 @@
               </div>
               <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-amber-200/60 text-xs depth-1">
                 <span id="kpi-avg-lift-sub" class="text-slate-600 font-medium">Avg dataset —</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-emerald-700 font-bold border border-emerald-200/70">Asosiasi Kuat</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-emerald-700 font-bold border border-emerald-200/70">Asosiasi Kuat</span>
               </div>
             </div>
 
@@ -675,7 +662,7 @@
               </div>
               <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-indigo-200/60 text-xs depth-1">
                 <span class="text-slate-600 font-medium">Peluang beli bersama</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-indigo-700 font-bold border border-indigo-200/70">Terukur</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-indigo-700 font-bold border border-indigo-200/70">Terukur</span>
               </div>
             </div>
 
@@ -689,7 +676,7 @@
               </div>
               <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-tealbrand-200/60 text-xs depth-1">
                 <span class="text-slate-600 font-medium">Rekomendasi model</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-tealbrand-700 font-bold border border-tealbrand-200/70">Siap Promo</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-tealbrand-700 font-bold border border-tealbrand-200/70">Siap Promo</span>
               </div>
             </div>
           </div>
@@ -703,12 +690,12 @@
                   <div class="font-extrabold text-slate-900 flex items-center gap-2 font-display">
                     <span>🏆</span><span>Sorotan Bundling Terbaik #1</span>
                   </div>
-                  <span id="spotlight-score" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100/90 text-amber-800 border border-amber-200">Skor —</span>
+                  <span id="spotlight-score" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">Skor —</span>
                 </div>
 
                 <div class="flex items-center gap-4 mb-4">
                   <div id="spotlight-gauge" class="gauge-ring w-28 h-28 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500" style="background: conic-gradient(#0284C7 0deg, #0D9488 270deg, #E2E8F0 270deg 360deg);">
-                    <div class="w-20 h-20 rounded-full bg-white/95 flex flex-col items-center justify-center shadow-inner">
+                    <div class="w-20 h-20 rounded-full bg-white flex flex-col items-center justify-center shadow-inner">
                       <span id="spotlight-conf-pct" class="text-lg font-extrabold text-ocean-600 font-display">0%</span>
                       <span class="text-[10px] font-bold uppercase text-slate-400">Confidence</span>
                     </div>
@@ -722,7 +709,7 @@
                   </div>
                 </div>
 
-                <div id="spotlight-insight" class="rounded-xl bg-white/75 backdrop-blur-md border border-ocean-200/80 p-3.5 text-xs text-slate-800 leading-relaxed">
+                <div id="spotlight-insight" class="rounded-xl bg-white/90 border border-ocean-200/80 p-3.5 text-xs text-slate-800 leading-relaxed">
                   <div class="h-3 w-full skeleton-shimmer mb-1.5"></div>
                   <div class="h-3 w-4/5 skeleton-shimmer"></div>
                 </div>
@@ -731,21 +718,21 @@
               <div id="spotlight-runners" class="mt-4 space-y-2 depth-1"></div>
             </div>
 
-            <!-- Kanan: Peta Asosiasi Spasial / Bidang (Plotly scatter3d tetap dipertahankan) -->
+            <!-- Kanan: Peta Asosiasi Spasial / Bidang -->
             <div class="lg:col-span-7 card-portal card-bg-glass-mesh card-hover p-5">
               <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
                 <div class="font-extrabold text-slate-900 flex items-center gap-2 font-display">
                   <span>🕸️</span><span>Peta Asosiasi Produk (Support × Confidence × Lift)</span>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <div class="inline-flex rounded-xl bg-white/80 p-0.5 border border-slate-200/90 text-[11px] font-bold">
+                  <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200/90 text-[11px] font-bold">
                     <button id="btn-home-spatial" onclick="setHomeChartMode('spatial')" class="px-2.5 py-1 rounded-lg bg-ocean-600 text-white shadow-xs transition">🌐 Spasial</button>
                     <button id="btn-home-flat" onclick="setHomeChartMode('flat')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-ocean-700 transition">📊 Bidang</button>
                   </div>
-                  <button onclick="openPlotlyZoom('chart-home-scatter', 'Peta Asosiasi Produk (Support × Confidence × Lift)')" class="btn-anim px-3 py-1.5 rounded-xl bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
+                  <button onclick="openPlotlyZoom('chart-home-scatter', 'Peta Asosiasi Produk (Support × Confidence × Lift)')" class="btn-anim px-3 py-1.5 rounded-xl bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
                     ⛶ Perbesar
                   </button>
-                  <button onclick="navigateTo('apriori')" class="btn-anim px-3.5 py-1.5 rounded-xl bg-ocean-50/90 border border-ocean-200 text-xs font-bold text-ocean-700 hover:bg-ocean-100">
+                  <button onclick="navigateTo('apriori')" class="btn-anim px-3.5 py-1.5 rounded-xl bg-ocean-50 border border-ocean-200 text-xs font-bold text-ocean-700 hover:bg-ocean-100">
                     Detail →
                   </button>
                 </div>
@@ -828,11 +815,11 @@
               <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
                 <div class="font-extrabold text-sm text-slate-900 font-display">Peta Ruang Asosiasi (Seret untuk Memutar)</div>
                 <div class="flex items-center gap-2">
-                  <div class="inline-flex rounded-xl bg-white/80 p-0.5 border border-slate-200/90 text-[11px] font-bold">
+                  <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200/90 text-[11px] font-bold">
                     <button id="btn-apriori-spatial" onclick="setAprioriChartMode('spatial')" class="px-2.5 py-1 rounded-lg bg-ocean-600 text-white shadow-xs transition">🌐 Spasial</button>
                     <button id="btn-apriori-flat" onclick="setAprioriChartMode('flat')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-ocean-700 transition">📊 Bidang</button>
                   </div>
-                  <button onclick="openPlotlyZoom('chart-apriori-scatter', 'Peta Ruang Asosiasi Support × Confidence × Lift')" class="btn-anim px-2.5 py-1 rounded-lg bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
+                  <button onclick="openPlotlyZoom('chart-apriori-scatter', 'Peta Ruang Asosiasi Support × Confidence × Lift')" class="btn-anim px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
                     ⛶ Perbesar
                   </button>
                 </div>
@@ -842,7 +829,7 @@
             <div class="lg:col-span-5 card-portal card-bg-ocean card-hover p-5">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="font-extrabold text-sm text-slate-900 font-display">Top 10 Rules berdasarkan Lift</div>
-                <button onclick="openPlotlyZoom('chart-apriori-bar', 'Top 10 Association Rules berdasarkan Lift')" class="btn-anim px-2.5 py-1 rounded-lg bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
+                <button onclick="openPlotlyZoom('chart-apriori-bar', 'Top 10 Association Rules berdasarkan Lift')" class="btn-anim px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
                   ⛶ Perbesar
                 </button>
               </div>
@@ -858,7 +845,7 @@
                 <p class="text-xs text-slate-600">Gunakan pencarian produk dan filter kategori kekuatan Lift.</p>
               </div>
               <div class="flex flex-col sm:flex-row gap-2.5">
-                <select id="filter-rules-category" class="px-3.5 py-2 text-xs font-semibold bg-white/85 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:bg-white focus:border-ocean-600">
+                <select id="filter-rules-category" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-ocean-600">
                   <option value="all">Semua Kategori Lift</option>
                   <option value="sangat-kuat">🔥 Sangat Kuat (Lift ≥ 20x)</option>
                   <option value="kuat">⚡ Kuat (Lift 10x – 20x)</option>
@@ -866,13 +853,13 @@
                 </select>
                 <div class="relative">
                   <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-xs">🔍</span>
-                  <input id="search-rules-input" type="text" placeholder="Cari produk (cth: HERB MARKER)..." class="w-full sm:w-64 pl-8 pr-3.5 py-2 text-xs bg-white/85 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-ocean-600">
+                  <input id="search-rules-input" type="text" placeholder="Cari produk (cth: HERB MARKER)..." class="w-full sm:w-64 pl-8 pr-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-ocean-600">
                 </div>
               </div>
             </div>
-            <div class="overflow-x-auto max-h-[420px] border border-slate-200/80 rounded-2xl bg-white/70 backdrop-blur-sm">
+            <div class="overflow-x-auto max-h-[420px] border border-slate-200/80 rounded-2xl bg-white/90">
               <table class="w-full text-left border-collapse text-xs min-w-[680px]">
-                <thead class="bg-ocean-50/90 text-slate-700 font-bold sticky top-0 border-b border-slate-200 z-10">
+                <thead class="bg-ocean-50 text-slate-700 font-bold sticky top-0 border-b border-slate-200 z-10">
                   <tr>
                     <th class="py-3.5 px-4">Produk Pemicu (Antecedent)</th>
                     <th class="py-3.5 px-4">Produk Rekomendasi (Consequent)</th>
@@ -882,7 +869,7 @@
                     <th class="py-3.5 px-4 text-right">Lift & Kategori</th>
                   </tr>
                 </thead>
-                <tbody id="rules-table-body" class="divide-y divide-slate-100/90"></tbody>
+                <tbody id="rules-table-body" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -910,7 +897,7 @@
               🛒 Pilih Produk yang Dibeli Pelanggan:
             </label>
             <div class="flex flex-col sm:flex-row gap-3">
-              <select id="simulator-product-select" class="flex-1 px-4 py-2.5 text-sm bg-white/90 border border-tealbrand-200 rounded-xl font-semibold text-slate-900 focus:outline-none focus:bg-white focus:border-ocean-600"></select>
+              <select id="simulator-product-select" class="flex-1 px-4 py-2.5 text-sm bg-white border border-tealbrand-200 rounded-xl font-semibold text-slate-900 focus:outline-none focus:border-ocean-600"></select>
               <button onclick="runSimulator()" class="btn-anim px-6 py-2.5 rounded-xl bg-gradient-to-r from-ocean-600 to-tealbrand-600 text-white text-sm font-bold">
                 Cek Rekomendasi Bundling
               </button>
@@ -932,7 +919,7 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2.5 justify-between">
-              <select id="filter-bundle-category" class="px-3.5 py-2 text-xs font-semibold bg-white/85 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:bg-white focus:border-ocean-600">
+              <select id="filter-bundle-category" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-ocean-600">
                 <option value="all">Semua Kategori Paket</option>
                 <option value="prioritas">🏆 Prioritas Tinggi (Conf ≥ 75%)</option>
                 <option value="potensial">🎯 Potensial (Conf 50% – 75%)</option>
@@ -940,13 +927,13 @@
               </select>
               <div class="relative flex-1 sm:max-w-xs">
                 <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-xs">🔍</span>
-                <input id="search-bundle-input" type="text" placeholder="Cari nama produk dalam paket..." class="w-full pl-8 pr-3.5 py-2 text-xs bg-white/85 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-ocean-600">
+                <input id="search-bundle-input" type="text" placeholder="Cari nama produk dalam paket..." class="w-full pl-8 pr-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-ocean-600">
               </div>
             </div>
 
-            <div class="overflow-x-auto border border-slate-200/80 rounded-2xl bg-white/70 backdrop-blur-sm">
+            <div class="overflow-x-auto border border-slate-200/80 rounded-2xl bg-white/90">
               <table class="w-full text-left border-collapse text-xs min-w-[660px]">
-                <thead class="bg-tealbrand-50/90 text-slate-700 font-bold border-b border-slate-200">
+                <thead class="bg-tealbrand-50 text-slate-700 font-bold border-b border-slate-200">
                   <tr>
                     <th class="py-3.5 px-4">Produk Utama (A)</th>
                     <th class="py-3.5 px-4">Produk Pasangan (B)</th>
@@ -956,7 +943,7 @@
                     <th class="py-3.5 px-4 text-right">Saran Promo (-10%)</th>
                   </tr>
                 </thead>
-                <tbody id="bundles-table-body" class="divide-y divide-slate-100/90"></tbody>
+                <tbody id="bundles-table-body" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -983,19 +970,19 @@
             <div class="lg:col-span-7 card-portal card-bg-ocean card-hover p-5">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="font-extrabold text-sm text-slate-900 font-display">Tren Aktivitas Transaksi Produk Unggulan per Bulan</div>
-                <button onclick="openPlotlyZoom('chart-musiman-bulan', 'Tren Aktivitas Transaksi Produk Unggulan per Bulan')" class="btn-anim px-2.5 py-1 rounded-lg bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
+                <button onclick="openPlotlyZoom('chart-musiman-bulan', 'Tren Aktivitas Transaksi Produk Unggulan per Bulan')" class="btn-anim px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
                   ⛶ Perbesar
                 </button>
               </div>
               <div id="chart-musiman-bulan" class="w-full h-80"></div>
-              <div class="mt-3 rounded-xl bg-amber-50/90 border border-amber-200 p-3 text-xs text-amber-900">
+              <div class="mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
                 <strong>Catatan Data Desember 2011:</strong> Penurunan pada bulan Desember terjadi karena dataset hanya mencatat transaksi hingga <strong>9 Desember 2011</strong> (bukan penurunan penjualan).
               </div>
             </div>
             <div class="lg:col-span-5 card-portal card-bg-indigo card-hover p-5">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="font-extrabold text-sm text-slate-900 font-display">Indeks Afinitas Musiman Top Produk</div>
-                <button onclick="openPlotlyZoom('chart-musiman-heatmap', 'Indeks Afinitas Musiman Top Produk')" class="btn-anim px-2.5 py-1 rounded-lg bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
+                <button onclick="openPlotlyZoom('chart-musiman-heatmap', 'Indeks Afinitas Musiman Top Produk')" class="btn-anim px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
                   ⛶ Perbesar
                 </button>
               </div>
@@ -1012,7 +999,7 @@
                   <input id="chk-hide-uk" type="checkbox" class="w-4 h-4 rounded accent-ocean-600">
                   <span>Sembunyikan United Kingdom (~90,3%)</span>
                 </label>
-                <button onclick="openPlotlyZoom('chart-wilayah-negara', 'Distribusi Wilayah & Produk Khas per Negara')" class="btn-anim px-2.5 py-1 rounded-lg bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
+                <button onclick="openPlotlyZoom('chart-wilayah-negara', 'Distribusi Wilayah & Produk Khas per Negara')" class="btn-anim px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
                   ⛶ Perbesar
                 </button>
               </div>
@@ -1025,7 +1012,7 @@
             <div class="card-portal card-bg-ocean card-hover p-5">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="font-extrabold text-sm text-slate-900 font-display">Pola Transaksi Berdasarkan Hari</div>
-                <button onclick="openPlotlyZoom('chart-pola-hari', 'Pola Transaksi Berdasarkan Hari')" class="btn-anim px-2.5 py-1 rounded-lg bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
+                <button onclick="openPlotlyZoom('chart-pola-hari', 'Pola Transaksi Berdasarkan Hari')" class="btn-anim px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
                   ⛶ Perbesar
                 </button>
               </div>
@@ -1034,7 +1021,7 @@
             <div class="card-portal card-bg-teal card-hover p-5">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="font-extrabold text-sm text-slate-900 font-display">Pola Transaksi Berdasarkan Waktu Belanja</div>
-                <button onclick="openPlotlyZoom('chart-pola-waktu', 'Pola Transaksi Berdasarkan Waktu Belanja')" class="btn-anim px-2.5 py-1 rounded-lg bg-white/85 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
+                <button onclick="openPlotlyZoom('chart-pola-waktu', 'Pola Transaksi Berdasarkan Waktu Belanja')" class="btn-anim px-2.5 py-1 rounded-lg bg-white hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 text-xs font-bold">
                   ⛶ Perbesar
                 </button>
               </div>
@@ -1052,7 +1039,7 @@
         <!-- FOOTER RESMI DENGAN LOGO TEKNOKRAT -->
         <footer class="card-portal card-bg-glass-mesh mt-10 px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div class="flex items-center gap-3.5">
-            <img src="./Logo Teknokrat.png" alt="Logo Universitas Teknokrat Indonesia" class="w-11 h-11 object-contain drop-shadow-sm flex-shrink-0" onerror="this.style.display='none'">
+            <img src="./Logo Teknokrat.png" alt="Logo Universitas Teknokrat Indonesia" class="w-11 h-11 object-contain flex-shrink-0" onerror="this.style.display='none'">
             <div class="h-8 w-px bg-slate-300/80 hidden sm:block"></div>
             <div>
               <div class="text-sm font-extrabold text-slate-900 font-display">UMKMind Web Analytics Portal</div>
@@ -1072,7 +1059,7 @@
   <!-- FLOATING CHATBOT WIDGET (POJOK KANAN BAWAH)                         -->
   <!-- =================================================================== -->
   <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
-    <div id="floating-chat-panel" class="hidden mb-3 w-[350px] sm:w-[400px] max-w-[calc(100vw-2.5rem)] rounded-3xl bg-white/92 backdrop-blur-xl border border-white/90 shadow-2xl shadow-slate-900/20 overflow-hidden flex-col">
+    <div id="floating-chat-panel" class="hidden mb-3 w-[350px] sm:w-[400px] max-w-[calc(100vw-2.5rem)] rounded-3xl bg-white/96 border border-slate-200 shadow-2xl shadow-slate-900/20 overflow-hidden flex-col">
       <div class="bg-gradient-to-r from-ocean-700 via-ocean-600 to-tealbrand-600 px-4 py-3.5 text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-lg shadow-sm">🤖</div>
@@ -1090,14 +1077,14 @@
         </div>
       </div>
 
-      <div class="px-3.5 py-2.5 bg-ocean-50/70 border-b border-slate-200/80">
+      <div class="px-3.5 py-2.5 bg-ocean-50 border-b border-slate-200/80">
         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">⚡ Pertanyaan Cepat</div>
         <div id="quick-prompts-bar" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <div id="chat-history" class="p-3.5 space-y-2.5 h-72 overflow-y-auto bg-white/80"></div>
+      <div id="chat-history" class="p-3.5 space-y-2.5 h-72 overflow-y-auto bg-white"></div>
 
-      <form onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-50/90 border-t border-slate-200/80 flex gap-2">
+      <form onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-50 border-t border-slate-200/80 flex gap-2">
         <input id="chat-input" type="text" placeholder="Tanya bundling, Lift, atau produk..." class="flex-1 px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100" required>
         <button type="submit" class="btn-anim px-4 py-2 rounded-xl bg-gradient-to-r from-ocean-600 to-tealbrand-600 text-white text-xs font-bold">
           Kirim
@@ -1114,15 +1101,15 @@
   <!-- =================================================================== -->
   <!-- MODAL ZOOM FULLSCREEN (GAMBAR GALERI & GRAFIK PLOTLY)               -->
   <!-- =================================================================== -->
-  <div id="zoom-modal" onclick="if(event.target===this) closeZoomModal()" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-900/70 backdrop-blur-md p-3 sm:p-6">
-    <div class="bg-white/95 backdrop-blur-xl rounded-3xl border border-white/80 shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden chat-drawer-open">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-ocean-50/70">
+  <div id="zoom-modal" onclick="if(event.target===this) closeZoomModal()" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-900/75 p-3 sm:p-6">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden chat-drawer-open">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-ocean-50">
         <h3 id="zoom-modal-title" class="text-sm sm:text-base font-extrabold text-slate-900 font-display truncate">Pratinjau Grafik</h3>
         <button onclick="closeZoomModal()" class="btn-anim px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-extrabold">
           ✕ Tutup (ESC)
         </button>
       </div>
-      <div class="p-4 sm:p-6 overflow-auto flex-1 flex flex-col items-center justify-center bg-white/90">
+      <div class="p-4 sm:p-6 overflow-auto flex-1 flex flex-col items-center justify-center bg-white">
         <img id="zoom-modal-img" src="" alt="" class="hidden max-h-[72vh] w-auto object-contain rounded-xl border border-slate-100 shadow-sm">
         <div id="zoom-modal-plotly" class="hidden w-full h-[72vh]"></div>
         <p id="zoom-modal-caption" class="hidden mt-4 text-xs sm:text-sm text-slate-700 bg-ocean-50 border border-ocean-200 rounded-xl px-4 py-2.5 max-w-3xl text-center"></p>
@@ -1207,17 +1194,27 @@
     let chatMessages = [];
     let homeChartMode = "spatial";
     let aprioriChartMode = "spatial";
+    let currentPage = "beranda";
+    const pageRendered = { beranda: false, apriori: false, simulator: false, musiman: false };
+
+    function debounce(fn, delay = 120) {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+      };
+    }
 
     // =========================================================================
-    // 2. THREE.JS WEBGL ANIMATIONS (GLOBAL AMBIENT + HERO APRIORI NETWORK)
+    // 2. THREE.JS WEBGL ANIMATIONS (OPTIMIZED: 30FPS CAP + AUTO-PAUSE)
     // =========================================================================
     function initThreeBackground() {
       if (typeof THREE === "undefined") return;
       const canvas = document.getElementById("three-bg-canvas");
       if (!canvas) return;
 
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
       const scene = new THREE.Scene();
@@ -1227,25 +1224,25 @@
       const group = new THREE.Group();
       scene.add(group);
 
-      const palette = [0x0284C7, 0x0EA5E9, 0x0D9488, 0x6366F1, 0x38BDF8];
+      const palette = [0x0284C7, 0x0EA5E9, 0x0D9488, 0x6366F1];
       const shapes = [];
-      const geoIco = new THREE.IcosahedronGeometry(1.05, 0);
+      const geoIco = new THREE.IcosahedronGeometry(1.0, 0);
       const geoOct = new THREE.OctahedronGeometry(0.85, 0);
 
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 8; i++) {
         const mat = new THREE.MeshBasicMaterial({
           color: palette[i % palette.length],
           wireframe: true,
           transparent: true,
-          opacity: 0.18 + (i % 3) * 0.05
+          opacity: 0.17 + (i % 2) * 0.04
         });
         const mesh = new THREE.Mesh(i % 2 === 0 ? geoIco : geoOct, mat);
         mesh.position.set(
-          (Math.random() - 0.5) * 30,
-          (Math.random() - 0.5) * 18,
-          (Math.random() - 0.5) * 10
+          (Math.random() - 0.5) * 28,
+          (Math.random() - 0.5) * 16,
+          (Math.random() - 0.5) * 8
         );
-        const s = 0.7 + Math.random() * 1.1;
+        const s = 0.75 + Math.random() * 0.9;
         mesh.scale.set(s, s, s);
         mesh.userData = {
           rx: (Math.random() - 0.5) * 0.004,
@@ -1257,72 +1254,70 @@
         shapes.push(mesh);
       }
 
-      // Partikel halus latar
-      const pCount = 90;
+      const pCount = 40;
       const pPos = new Float32Array(pCount * 3);
       for (let i = 0; i < pCount; i++) {
-        pPos[i * 3] = (Math.random() - 0.5) * 34;
-        pPos[i * 3 + 1] = (Math.random() - 0.5) * 22;
-        pPos[i * 3 + 2] = (Math.random() - 0.5) * 14;
+        pPos[i * 3] = (Math.random() - 0.5) * 32;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 20;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
       }
       const pGeo = new THREE.BufferGeometry();
       pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: 0x0284C7,
-        size: 0.12,
-        transparent: true,
-        opacity: 0.35
-      });
+      const pMat = new THREE.PointsMaterial({ color: 0x0284C7, size: 0.12, transparent: true, opacity: 0.32 });
       const points = new THREE.Points(pGeo, pMat);
       group.add(points);
 
       let targetX = 0, targetY = 0;
       window.addEventListener("mousemove", (e) => {
-        targetX = (e.clientX / window.innerWidth - 0.5) * 1.2;
-        targetY = -(e.clientY / window.innerHeight - 0.5) * 0.9;
-      });
+        targetX = (e.clientX / window.innerWidth - 0.5) * 1.0;
+        targetY = -(e.clientY / window.innerHeight - 0.5) * 0.75;
+      }, { passive: true });
 
-      window.addEventListener("resize", () => {
+      window.addEventListener("resize", debounce(() => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
-      });
+      }, 150));
 
       const clock = new THREE.Clock();
-      function animate() {
+      let lastFrame = 0;
+      function animate(now) {
         requestAnimationFrame(animate);
+        if (document.hidden || now - lastFrame < 33) return;
+        lastFrame = now;
+
         const t = clock.getElapsedTime();
-        group.rotation.y += (targetX * 0.18 - group.rotation.y) * 0.03;
-        group.rotation.x += (targetY * 0.14 - group.rotation.x) * 0.03;
-        points.rotation.y = t * 0.025;
+        group.rotation.y += (targetX * 0.16 - group.rotation.y) * 0.04;
+        group.rotation.x += (targetY * 0.12 - group.rotation.x) * 0.04;
+        points.rotation.y = t * 0.022;
 
         for (let i = 0; i < shapes.length; i++) {
           const m = shapes[i];
           m.rotation.x += m.userData.rx;
           m.rotation.y += m.userData.ry;
-          m.position.y = m.userData.baseY + Math.sin(t * 0.65 + m.userData.phase) * 0.45;
+          m.position.y = m.userData.baseY + Math.sin(t * 0.65 + m.userData.phase) * 0.42;
         }
         renderer.render(scene, camera);
       }
-      animate();
+      requestAnimationFrame(animate);
     }
 
     function initThreeHeroNetwork() {
       if (typeof THREE === "undefined") return;
       const canvas = document.getElementById("three-hero-canvas");
-      if (!canvas || !canvas.parentElement) return;
+      const heroBanner = document.getElementById("hero-banner");
+      if (!canvas || !heroBanner) return;
 
-      const parent = canvas.parentElement;
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(48, 2, 0.1, 100);
       camera.position.z = 11;
 
       function resizeHero() {
-        const w = parent.clientWidth || 800;
-        const h = parent.clientHeight || 260;
+        const w = heroBanner.clientWidth || 800;
+        const h = heroBanner.clientHeight || 260;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
@@ -1333,10 +1328,9 @@
       netGroup.position.x = 3.2;
       scene.add(netGroup);
 
-      // Node produk Apriori yang saling terhubung
-      const nodeCount = 28;
+      const nodeCount = 18;
       const nodes = [];
-      const sphereGeo = new THREE.SphereGeometry(0.16, 14, 14);
+      const sphereGeo = new THREE.SphereGeometry(0.16, 10, 10);
       const nodeColors = [0xFFFFFF, 0xBAE6FD, 0x5EEAD4, 0xFDE68A];
 
       for (let i = 0; i < nodeCount; i++) {
@@ -1346,24 +1340,22 @@
           opacity: 0.85
         });
         const node = new THREE.Mesh(sphereGeo, mat);
-        const radius = 2.6 + Math.random() * 2.5;
+        const radius = 2.5 + Math.random() * 2.3;
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
         node.position.set(
           radius * Math.sin(phi) * Math.cos(theta) * 1.45,
-          radius * Math.sin(phi) * Math.sin(theta) * 0.9,
-          radius * Math.cos(phi) * 0.9
+          radius * Math.sin(phi) * Math.sin(theta) * 0.88,
+          radius * Math.cos(phi) * 0.88
         );
         netGroup.add(node);
         nodes.push(node);
       }
 
-      // Garis asosiasi antar node produk terdekat
       const linePositions = [];
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
-          const dist = nodes[i].position.distanceTo(nodes[j].position);
-          if (dist < 2.9) {
+          if (nodes[i].position.distanceTo(nodes[j].position) < 3.1) {
             linePositions.push(
               nodes[i].position.x, nodes[i].position.y, nodes[i].position.z,
               nodes[j].position.x, nodes[j].position.y, nodes[j].position.z
@@ -1373,55 +1365,69 @@
       }
       const lineGeo = new THREE.BufferGeometry();
       lineGeo.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
-      const lineMat = new THREE.LineBasicMaterial({
-        color: 0xBAE6FD,
-        transparent: true,
-        opacity: 0.34
-      });
-      const lines = new THREE.LineSegments(lineGeo, lineMat);
-      netGroup.add(lines);
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xBAE6FD, transparent: true, opacity: 0.34 });
+      netGroup.add(new THREE.LineSegments(lineGeo, lineMat));
 
       let mouseX = 0, mouseY = 0;
-      parent.addEventListener("mousemove", (e) => {
-        const rect = parent.getBoundingClientRect();
-        mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.7;
-        mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.5;
-      });
+      heroBanner.addEventListener("mousemove", (e) => {
+        const rect = heroBanner.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
+        mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
+      }, { passive: true });
 
-      window.addEventListener("resize", resizeHero);
+      window.addEventListener("resize", debounce(resizeHero, 150));
 
-      function animateHero() {
+      let heroInView = true;
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          heroInView = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        io.observe(heroBanner);
+      }
+
+      let lastFrame = 0;
+      function animateHero(now) {
         requestAnimationFrame(animateHero);
-        netGroup.rotation.y += 0.0032;
-        netGroup.rotation.x += (mouseY - netGroup.rotation.x) * 0.04;
-        netGroup.position.x += ((3.2 + mouseX * 1.2) - netGroup.position.x) * 0.04;
+        if (document.hidden || currentPage !== "beranda" || !heroInView || now - lastFrame < 33) return;
+        lastFrame = now;
+
+        netGroup.rotation.y += 0.0045;
+        netGroup.rotation.x += (mouseY - netGroup.rotation.x) * 0.05;
+        netGroup.position.x += ((3.2 + mouseX * 1.1) - netGroup.position.x) * 0.05;
         renderer.render(scene, camera);
       }
-      animateHero();
+      requestAnimationFrame(animateHero);
     }
 
     // =========================================================================
-    // 3. INTERACTIVE TILT & ANIMASI ANGKA KPI
+    // 3. INTERACTIVE TILT (RAF-THROTTLED) & ANIMASI ANGKA KPI
     // =========================================================================
     function attachTilt(root = document) {
       root.querySelectorAll(".tilt-surface").forEach(el => {
         if (el.dataset.tiltBound === "1") return;
         el.dataset.tiltBound = "1";
+        let rafId = null;
         el.addEventListener("mousemove", (e) => {
-          if (window.innerWidth < 768) return;
-          const rect = el.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const px = (x / rect.width) * 100;
-          const py = (y / rect.height) * 100;
-          const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 4.8;
-          const rotX = -((y - rect.height / 2) / (rect.height / 2)) * 4.8;
-          el.style.setProperty("--mx", px + "%");
-          el.style.setProperty("--my", py + "%");
-          el.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
-        });
+          if (window.innerWidth < 768 || rafId) return;
+          const clientX = e.clientX;
+          const clientY = e.clientY;
+          rafId = requestAnimationFrame(() => {
+            const rect = el.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            const px = (x / rect.width) * 100;
+            const py = (y / rect.height) * 100;
+            const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 4.2;
+            const rotX = -((y - rect.height / 2) / (rect.height / 2)) * 4.2;
+            el.style.setProperty("--mx", px.toFixed(1) + "%");
+            el.style.setProperty("--my", py.toFixed(1) + "%");
+            el.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+            rafId = null;
+          });
+        }, { passive: true });
         el.addEventListener("mouseleave", () => {
-          el.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          el.style.transform = "";
         });
       });
     }
@@ -1429,7 +1435,7 @@
     function animateCounter(elId, target, decimals = 0, suffix = "") {
       const el = document.getElementById(elId);
       if (!el) return;
-      const duration = 900;
+      const duration = 800;
       const startTime = performance.now();
       function step(now) {
         const progress = Math.min(1, (now - startTime) / duration);
@@ -1444,23 +1450,23 @@
     }
 
     // =========================================================================
-    // 4. INISIALISASI SPLASH SMOOTH & PEMUATAN DATA JSON
+    // 4. INISIALISASI SPLASH SCREEN (SELALU TAMPIL) & PEMUATAN DATA JSON
     // =========================================================================
-    window.addEventListener("DOMContentLoaded", async () => {
-      initThreeBackground();
-      initThreeHeroNetwork();
-
+    function hideSplash() {
       const splash = document.getElementById("splash-screen");
-      if (sessionStorage.getItem("umkmind_splash_done")) {
+      if (!splash || splash.dataset.closed === "1") return;
+      splash.dataset.closed = "1";
+      splash.classList.add("splash-exit");
+      setTimeout(() => {
         splash.style.display = "none";
-      } else {
-        setTimeout(() => {
-          splash.classList.add("splash-exit");
-          setTimeout(() => {
-            splash.style.display = "none";
-            sessionStorage.setItem("umkmind_splash_done", "1");
-          }, 680);
-        }, 1450);
+      }, 580);
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      const splash = document.getElementById("splash-screen");
+      if (splash) {
+        splash.addEventListener("click", hideSplash);
+        setTimeout(hideSplash, 1350);
       }
 
       try {
@@ -1480,13 +1486,19 @@
 
       initNavigation();
       populateProductSelectors();
-      renderBeranda();
-      renderApriori();
-      renderBundlesTable();
-      runSimulator();
-      renderMusiman();
       initChatbot();
-      attachTilt(document);
+
+      // Hanya render halaman aktif (Beranda) saat awal agar ringan
+      renderBeranda();
+      pageRendered.beranda = true;
+      attachTilt(document.getElementById("page-beranda"));
+      attachTilt(document.getElementById("main-sidebar"));
+
+      // Jalankan Three.js setelah splash screen mulai memudar agar animasi splash mulus 60fps
+      setTimeout(() => {
+        initThreeBackground();
+        initThreeHeroNetwork();
+      }, 650);
     });
 
     document.addEventListener("keydown", (e) => {
@@ -1494,7 +1506,7 @@
     });
 
     // =========================================================================
-    // 5. NAVIGASI, BACKGROUND PER PAGE & MODE EXPO (TOP NAVBAR)
+    // 5. NAVIGASI (LAZY RENDER PER HALAMAN) & MODE EXPO
     // =========================================================================
     function initNavigation() {
       document.querySelectorAll(".nav-item, .topbar-nav-item").forEach(btn => {
@@ -1530,10 +1542,11 @@
         quickNav.classList.remove("flex");
         lbl.textContent = "Mode Expo";
       }
-      setTimeout(() => window.dispatchEvent(new Event("resize")), 300);
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 280);
     }
 
     function navigateTo(pageSlug) {
+      currentPage = pageSlug;
       document.querySelectorAll(".page-section").forEach(sec => {
         sec.classList.add("hidden");
         sec.classList.remove("page-enter");
@@ -1566,6 +1579,22 @@
         }
       });
 
+      // Lazy render halaman hanya saat pertama kali dibuka
+      if (!pageRendered[pageSlug]) {
+        pageRendered[pageSlug] = true;
+        if (pageSlug === "apriori") {
+          renderApriori();
+          attachTilt(target);
+        } else if (pageSlug === "simulator") {
+          renderBundlesTable();
+          runSimulator();
+          attachTilt(target);
+        } else if (pageSlug === "musiman") {
+          renderMusiman();
+          attachTilt(target);
+        }
+      }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => window.dispatchEvent(new Event("resize")), 100);
     }
@@ -1587,16 +1616,20 @@
       datalist.innerHTML = "";
       simSelect.innerHTML = "";
 
+      const fragList = document.createDocumentFragment();
+      const fragSel = document.createDocumentFragment();
       products.forEach(p => {
         const opt1 = document.createElement("option");
         opt1.value = p;
-        datalist.appendChild(opt1);
+        fragList.appendChild(opt1);
 
         const opt2 = document.createElement("option");
         opt2.value = p;
         opt2.textContent = p;
-        simSelect.appendChild(opt2);
+        fragSel.appendChild(opt2);
       });
+      datalist.appendChild(fragList);
+      simSelect.appendChild(fragSel);
 
       if (products.includes("JUMBO BAG RED RETROSPOT")) {
         simSelect.value = "JUMBO BAG RED RETROSPOT";
@@ -1614,7 +1647,7 @@
 
       document.getElementById("zoom-modal-title").textContent = title || "Pratinjau Grafik";
       plotDiv.classList.add("hidden");
-      Plotly.purge(plotDiv);
+      if (typeof Plotly !== "undefined") Plotly.purge(plotDiv);
 
       img.src = src;
       img.alt = title || "";
@@ -1633,7 +1666,7 @@
 
     function openPlotlyZoom(sourceId, title) {
       const sourceEl = document.getElementById(sourceId);
-      if (!sourceEl || !sourceEl.data) return;
+      if (!sourceEl || !sourceEl.data || typeof Plotly === "undefined") return;
 
       const modal = document.getElementById("zoom-modal");
       const img = document.getElementById("zoom-modal-img");
@@ -1667,24 +1700,27 @@
       const modal = document.getElementById("zoom-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-      Plotly.purge("zoom-modal-plotly");
+      if (typeof Plotly !== "undefined") Plotly.purge("zoom-modal-plotly");
     }
 
     // =========================================================================
-    // 7. HELPER GRAFIK APRIORI (PLOTLY SCATTER3D TETAP AKTIF SECARA TEKNIS)
+    // 7. HELPER GRAFIK APRIORI (OPTIMIZED POINT CAP UNTUK WEBGL SCATTER3D)
     // =========================================================================
     function renderAssociationChart(targetId, rulesList, mode = "spatial", colorscale = [[0, "#38BDF8"], [0.5, "#0284C7"], [1, "#0D9488"]]) {
+      if (typeof Plotly === "undefined") return;
+      const safeRules = mode === "spatial" ? rulesList.slice(0, 120) : rulesList.slice(0, 250);
+
       if (mode === "spatial") {
-        Plotly.newPlot(targetId, [{
+        Plotly.react(targetId, [{
           type: "scatter3d",
           mode: "markers",
-          x: rulesList.map(r => Number(r.support)),
-          y: rulesList.map(r => Number(r.confidence)),
-          z: rulesList.map(r => Number(r.lift)),
-          text: rulesList.map(r => `<b>${r.antecedent}</b><br>→ ${r.consequent}<br>Transaksi: ${r.n_transaksi || "-"}`),
+          x: safeRules.map(r => Number(r.support)),
+          y: safeRules.map(r => Number(r.confidence)),
+          z: safeRules.map(r => Number(r.lift)),
+          text: safeRules.map(r => `<b>${r.antecedent}</b><br>→ ${r.consequent}<br>Transaksi: ${r.n_transaksi || "-"}`),
           marker: {
-            size: rulesList.map(r => Math.min(18, Math.max(6, Number(r.lift) * 0.25))),
-            color: rulesList.map(r => Number(r.lift)),
+            size: safeRules.map(r => Math.min(16, Math.max(6, Number(r.lift) * 0.25))),
+            color: safeRules.map(r => Number(r.lift)),
             colorscale: colorscale,
             opacity: 0.9,
             line: { color: "#FFFFFF", width: 0.8 }
@@ -1703,14 +1739,14 @@
           }
         }, { responsive: true, displayModeBar: false });
       } else {
-        Plotly.newPlot(targetId, [{
-          x: rulesList.map(r => Number(r.support)),
-          y: rulesList.map(r => Number(r.confidence)),
-          text: rulesList.map(r => `${r.antecedent} → ${r.consequent}<br>Lift: ${Number(r.lift).toFixed(2)}x`),
+        Plotly.react(targetId, [{
+          x: safeRules.map(r => Number(r.support)),
+          y: safeRules.map(r => Number(r.confidence)),
+          text: safeRules.map(r => `${r.antecedent} → ${r.consequent}<br>Lift: ${Number(r.lift).toFixed(2)}x`),
           mode: "markers",
           marker: {
-            size: rulesList.map(r => Math.min(28, Math.max(8, Number(r.lift) * 0.45))),
-            color: rulesList.map(r => Number(r.lift)),
+            size: safeRules.map(r => Math.min(26, Math.max(8, Number(r.lift) * 0.45))),
+            color: safeRules.map(r => Number(r.lift)),
             colorscale: colorscale,
             opacity: 0.85,
             line: { color: "#FFFFFF", width: 1 }
@@ -1735,6 +1771,7 @@
       document.getElementById("btn-home-flat").className = mode === "flat"
         ? "px-2.5 py-1 rounded-lg bg-ocean-600 text-white shadow-xs transition"
         : "px-2.5 py-1 rounded-lg text-slate-600 hover:text-ocean-700 transition";
+      Plotly.purge("chart-home-scatter");
       renderAssociationChart("chart-home-scatter", appData.Association_Rules || [], homeChartMode);
     }
 
@@ -1746,6 +1783,7 @@
       document.getElementById("btn-apriori-flat").className = mode === "flat"
         ? "px-2.5 py-1 rounded-lg bg-ocean-600 text-white shadow-xs transition"
         : "px-2.5 py-1 rounded-lg text-slate-600 hover:text-ocean-700 transition";
+      Plotly.purge("chart-apriori-scatter");
       renderAssociationChart("chart-apriori-scatter", filteredRulesCache, aprioriChartMode, [[0, "#38BDF8"], [0.5, "#0284C7"], [1, "#D97706"]]);
     }
 
@@ -1778,8 +1816,8 @@
         document.getElementById("spotlight-conf-pct").textContent = confPct.toFixed(1) + "%";
         document.getElementById("spotlight-pair").innerHTML = `${escapeHtml(top1.antecedent)}<br><span class="text-tealbrand-700">+ ${escapeHtml(top1.consequent)}</span>`;
         document.getElementById("spotlight-pills").innerHTML = `
-          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100/90 text-amber-800 border border-amber-200">⚡ Lift ${Number(top1.lift).toFixed(1)}x</span>
-          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/80 text-slate-700 border border-slate-200">Sup ${(Number(top1.support || 0.01) * 100).toFixed(2)}%</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">⚡ Lift ${Number(top1.lift).toFixed(1)}x</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200">Sup ${(Number(top1.support || 0.01) * 100).toFixed(2)}%</span>
         `;
         document.getElementById("spotlight-insight").innerHTML = `
           <strong>💡 Insight Bisnis UMKM:</strong> <strong>${confPct.toFixed(0)}%</strong> pembeli <em>${escapeHtml(top1.antecedent)}</em>
@@ -1788,7 +1826,7 @@
         `;
 
         document.getElementById("spotlight-runners").innerHTML = bundles.slice(1, 3).map((b, i) => `
-          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/75 backdrop-blur-sm border border-tealbrand-200/70 text-xs">
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/90 border border-tealbrand-200/70 text-xs">
             <span class="truncate"><strong>#${i + 2}</strong> ${escapeHtml(b.antecedent)} + ${escapeHtml(b.consequent)}</span>
             <span class="font-extrabold text-ocean-700 whitespace-nowrap">Lift ${Number(b.lift).toFixed(1)}x • ${(Number(b.confidence) * 100).toFixed(0)}%</span>
           </div>
@@ -1812,13 +1850,14 @@
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="font-extrabold text-sm text-slate-900 font-display">${escapeHtml(img.title)}</div>
-                <button onclick="openImageZoom('${escapeAttr(img.file)}', '${escapeAttr(img.title)}', '${escapeAttr(img.caption)}')" class="btn-anim px-2.5 py-1 rounded-lg bg-white/85 text-ocean-700 border border-ocean-200 text-[11px] font-bold">
+                <button onclick="openImageZoom('${escapeAttr(img.file)}', '${escapeAttr(img.title)}', '${escapeAttr(img.caption)}')" class="btn-anim px-2.5 py-1 rounded-lg bg-white text-ocean-700 border border-ocean-200 text-[11px] font-bold">
                   🔍 Zoom
                 </button>
               </div>
-              <div onclick="openImageZoom('${escapeAttr(img.file)}', '${escapeAttr(img.title)}', '${escapeAttr(img.caption)}')" class="relative cursor-zoom-in rounded-xl overflow-hidden border border-white/80 bg-white/80 min-h-[180px]">
+              <div onclick="openImageZoom('${escapeAttr(img.file)}', '${escapeAttr(img.title)}', '${escapeAttr(img.caption)}')" class="relative cursor-zoom-in rounded-xl overflow-hidden border border-white bg-white min-h-[180px]">
                 <div id="gal-skel-${i}" class="absolute inset-0 skeleton-shimmer"></div>
                 <img
+                  loading="lazy"
                   src="${escapeHtml(img.file)}"
                   alt="${escapeHtml(img.title)}"
                   onload="document.getElementById('gal-skel-${i}')?.remove(); this.classList.remove('opacity-0');"
@@ -1827,7 +1866,7 @@
                 >
               </div>
             </div>
-            <div class="mt-3 rounded-xl bg-white/75 backdrop-blur-sm border border-white/90 p-3 text-xs text-slate-700 leading-relaxed">
+            <div class="mt-3 rounded-xl bg-white/90 border border-white p-3 text-xs text-slate-700 leading-relaxed">
               💡 ${escapeHtml(img.caption)}
             </div>
           </div>
@@ -1836,11 +1875,22 @@
     }
 
     // =========================================================================
-    // 9. EKSPLORASI APRIORI (SPASIAL/BIDANG + SEARCH + FILTER KATEGORI LIFT)
+    // 9. EKSPLORASI APRIORI (DEBOUNCED SLIDERS + SEARCH + FILTER KATEGORI LIFT)
     // =========================================================================
+    const debouncedRenderApriori = debounce(renderApriori, 120);
     ["slider-sup", "slider-conf", "slider-lift", "search-rules-input", "filter-rules-category"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderApriori);
-      document.getElementById(id).addEventListener("change", renderApriori);
+      const el = document.getElementById(id);
+      if (id.startsWith("slider-")) {
+        el.addEventListener("input", () => {
+          document.getElementById("lbl-sup").textContent = parseFloat(document.getElementById("slider-sup").value).toFixed(3);
+          document.getElementById("lbl-conf").textContent = Math.round(parseFloat(document.getElementById("slider-conf").value) * 100) + "%";
+          document.getElementById("lbl-lift").textContent = parseFloat(document.getElementById("slider-lift").value).toFixed(1) + "x";
+          debouncedRenderApriori();
+        });
+      } else {
+        el.addEventListener("input", debouncedRenderApriori);
+        el.addEventListener("change", renderApriori);
+      }
     });
 
     function renderApriori() {
@@ -1876,22 +1926,24 @@
 
       renderAssociationChart("chart-apriori-scatter", filteredRulesCache, aprioriChartMode, [[0, "#38BDF8"], [0.5, "#0284C7"], [1, "#D97706"]]);
 
-      const top10 = filteredRulesCache.slice(0, 10).reverse();
-      Plotly.newPlot("chart-apriori-bar", [{
-        x: top10.map(r => r.lift),
-        y: top10.map(r => `${r.antecedent.slice(0, 20)} → ${r.consequent.slice(0, 20)}`),
-        type: "bar",
-        orientation: "h",
-        marker: { color: "#0284C7" },
-        hovertemplate: "%{y}<br>Lift: %{x:.2f}x<extra></extra>"
-      }], {
-        margin: { l: 175, r: 16, t: 16, b: 36 },
-        paper_bgcolor: "rgba(0,0,0,0)",
-        plot_bgcolor: "rgba(0,0,0,0)",
-        font: { family: "Inter, sans-serif", color: "#0F172A", size: 10 },
-        xaxis: { title: "Lift (x)", gridcolor: "rgba(148,163,184,0.28)" },
-        yaxis: { automargin: true }
-      }, { responsive: true, displayModeBar: false });
+      if (typeof Plotly !== "undefined") {
+        const top10 = filteredRulesCache.slice(0, 10).reverse();
+        Plotly.react("chart-apriori-bar", [{
+          x: top10.map(r => r.lift),
+          y: top10.map(r => `${r.antecedent.slice(0, 20)} → ${r.consequent.slice(0, 20)}`),
+          type: "bar",
+          orientation: "h",
+          marker: { color: "#0284C7" },
+          hovertemplate: "%{y}<br>Lift: %{x:.2f}x<extra></extra>"
+        }], {
+          margin: { l: 175, r: 16, t: 16, b: 36 },
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          font: { family: "Inter, sans-serif", color: "#0F172A", size: 10 },
+          xaxis: { title: "Lift (x)", gridcolor: "rgba(148,163,184,0.28)" },
+          yaxis: { automargin: true }
+        }, { responsive: true, displayModeBar: false });
+      }
 
       const tbody = document.getElementById("rules-table-body");
       if (filteredRulesCache.length === 0) {
@@ -1945,8 +1997,9 @@
     // =========================================================================
     // 10. SIMULATOR & KATALOG PAKET BUNDLING (READ-ONLY)
     // =========================================================================
+    const debouncedRenderBundles = debounce(renderBundlesTable, 120);
     ["search-bundle-input", "filter-bundle-category"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderBundlesTable);
+      document.getElementById(id).addEventListener("input", debouncedRenderBundles);
       document.getElementById(id).addEventListener("change", renderBundlesTable);
     });
 
@@ -1974,13 +2027,13 @@
         const liftVal = Number(m.lift).toFixed(2);
         const bundleMatch = (appData.Rekomendasi_Bundling || []).find(b => b.antecedent === m.antecedent && b.consequent === m.consequent);
         const priceHtml = bundleMatch && bundleMatch.harga_bundle_normal > 0
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100/90 text-emerald-800 font-bold border border-emerald-200">Paket Diskon 10%: £${(bundleMatch.harga_bundle_normal * 0.9).toFixed(2)}</span>`
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">Paket Diskon 10%: £${(bundleMatch.harga_bundle_normal * 0.9).toFixed(2)}</span>`
           : "";
 
         return `
           <div class="card-portal ${cardThemes[idx % cardThemes.length]} tilt-surface border-t-4 border-t-ocean-600 p-5">
             <div class="depth-1">
-              <span class="inline-block px-3 py-0.5 rounded-full bg-white/85 text-ocean-700 border border-ocean-200 text-[11px] font-extrabold mb-2">Rekomendasi #${idx + 1}</span>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-white text-ocean-700 border border-ocean-200 text-[11px] font-extrabold mb-2">Rekomendasi #${idx + 1}</span>
               <div class="text-sm text-slate-900 leading-snug mb-3">
                 Jika pelanggan membeli <strong>${escapeHtml(m.antecedent)}</strong>, tawarkan bundling dengan
                 <span class="text-ocean-700 font-extrabold">${escapeHtml(m.consequent)}</span>
@@ -1988,15 +2041,15 @@
               <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
                 <span>Confidence (Peluang Beli Bersama)</span><span class="text-ocean-700">${confPct}%</span>
               </div>
-              <div class="w-full h-2 bg-white/80 rounded-full overflow-hidden mb-3 border border-slate-200/70">
+              <div class="w-full h-2 bg-white rounded-full overflow-hidden mb-3 border border-slate-200/70">
                 <div class="h-full bg-gradient-to-r from-ocean-600 to-tealbrand-600" style="width:${Math.min(100, confPct)}%"></div>
               </div>
               <div class="flex flex-wrap gap-1.5 text-xs mb-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100/90 text-amber-800 font-extrabold border border-amber-200">⚡ Lift ${liftVal}x</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-slate-700 border border-slate-200">${Number(m.n_transaksi || 0)} transaksi</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold border border-amber-200">⚡ Lift ${liftVal}x</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200">${Number(m.n_transaksi || 0)} transaksi</span>
                 ${priceHtml}
               </div>
-              <div class="rounded-xl bg-white/75 backdrop-blur-sm border border-white/90 p-3 text-xs text-slate-700">
+              <div class="rounded-xl bg-white/90 border border-white p-3 text-xs text-slate-700">
                 💡 <strong>Aksi UMKM:</strong> Pajang berdampingan di etalase atau tawarkan sebagai paket bundling hemat di meja kasir.
               </div>
             </div>
@@ -2068,6 +2121,7 @@
     document.getElementById("chk-hide-uk").addEventListener("change", renderWilayahChart);
 
     function renderMusiman() {
+      if (typeof Plotly === "undefined") return;
       const af = appData.Afinitas_Waktu_Tempat_Orang || [];
       const monthOrder = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
@@ -2153,6 +2207,7 @@
     }
 
     function renderWilayahChart() {
+      if (typeof Plotly === "undefined") return;
       const hideUK = document.getElementById("chk-hide-uk").checked;
       const af = appData.Afinitas_Waktu_Tempat_Orang || [];
       const negMap = {};
@@ -2161,7 +2216,7 @@
       });
       const sorted = Object.entries(negMap).sort((a, b) => a[1] - b[1]).slice(-10);
 
-      Plotly.newPlot("chart-wilayah-negara", [{
+      Plotly.react("chart-wilayah-negara", [{
         x: sorted.map(s => s[1]),
         y: sorted.map(s => s[0]),
         type: "bar",
@@ -2276,7 +2331,7 @@
         if (m.role === "user") {
           return `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-br-sm bg-ocean-600 text-white px-3.5 py-2 text-xs font-medium shadow-sm">${m.text}</div></div>`;
         }
-        return `<div class="flex justify-start"><div class="max-w-[90%] rounded-2xl rounded-bl-sm bg-ocean-50/70 border border-ocean-200/70 text-slate-800 px-3.5 py-2.5 text-xs leading-relaxed">${m.text}</div></div>`;
+        return `<div class="flex justify-start"><div class="max-w-[90%] rounded-2xl rounded-bl-sm bg-ocean-50 border border-ocean-200/70 text-slate-800 px-3.5 py-2.5 text-xs leading-relaxed">${m.text}</div></div>`;
       }).join("");
       box.scrollTop = box.scrollHeight;
     }
